@@ -1,0 +1,7 @@
+# Notebook data files are hashed in MANIFEST.json: keep their bytes (LF) exactly
+docs/chapters/*/talktorial/data/** -text
+*.zip binary
+*.pptx binary
+*.docx binary
+*.pdf binary
+*.png binary

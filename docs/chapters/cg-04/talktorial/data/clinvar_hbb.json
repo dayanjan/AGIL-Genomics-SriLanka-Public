@@ -1,0 +1,924 @@
+{
+  "HbE (HBB c.79G>A)": {
+    "accession": "VCV000015161",
+    "accession_version": "VCV000015161.157",
+    "title": "NM_000518.5(HBB):c.79G>A (p.Glu27Lys)",
+    "germline_classification": {
+      "description": "Pathogenic",
+      "last_evaluated": "2026/08/01 00:00",
+      "review_status": "criteria provided, multiple submitters, no conflicts",
+      "fda_recognized_database": "",
+      "trait_set": [
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0019025"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0020989"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "141749"
+            }
+          ],
+          "trait_name": "Hereditary persistence of fetal hemoglobin"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C1840779"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "617971"
+            }
+          ],
+          "trait_name": "METHEMOGLOBINEMIA, BETA TYPE"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C4693822"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0054801"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "617980"
+            }
+          ],
+          "trait_name": "Erythrocytosis, familial, 6"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "673"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1970028"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0021024"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "611162"
+            }
+          ],
+          "trait_name": "Malaria, susceptibility to"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "232"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "275752"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002895"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011382"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603903"
+            }
+          ],
+          "trait_name": "Hb SS disease"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN322236"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0013517"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "613985"
+            }
+          ],
+          "trait_name": "Beta-thalassemia HBB/LCRB"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "178330"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0700299"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0007705"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "140700"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0005511"
+            }
+          ],
+          "trait_name": "Heinz body anemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "231226"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "848"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1858990"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011381"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603902"
+            }
+          ],
+          "trait_name": "Dominant beta-thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "846"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002312"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011399"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "604131"
+            }
+          ],
+          "trait_name": "alpha Thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "232"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "275752"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002895"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011382"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603903"
+            }
+          ],
+          "trait_name": "Hb SS disease"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN322236"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0013517"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "613985"
+            }
+          ],
+          "trait_name": "Beta-thalassemia HBB/LCRB"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "178330"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0700299"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0007705"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "140700"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0005511"
+            }
+          ],
+          "trait_name": "Heinz body anemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "231226"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "848"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1858990"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011381"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603902"
+            }
+          ],
+          "trait_name": "Dominant beta-thalassemia"
+        },
+        {
+          "trait_xrefs": [],
+          "trait_name": "Hemoglobin E/beta- thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN239378"
+            }
+          ],
+          "trait_name": "HBB-related disorder"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN322236"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0013517"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "613985"
+            }
+          ],
+          "trait_name": "Beta-thalassemia HBB/LCRB"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C1840779"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "617971"
+            }
+          ],
+          "trait_name": "METHEMOGLOBINEMIA, BETA TYPE"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "846"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002312"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011399"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "604131"
+            }
+          ],
+          "trait_name": "alpha Thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C4693822"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0054801"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "617980"
+            }
+          ],
+          "trait_name": "Erythrocytosis, familial, 6"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "251380"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1841621"
+            }
+          ],
+          "trait_name": "Fetal hemoglobin quantitative trait locus 1"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "673"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1970028"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0021024"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "611162"
+            }
+          ],
+          "trait_name": "Malaria, susceptibility to"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "232"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "275752"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002895"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011382"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603903"
+            }
+          ],
+          "trait_name": "Hb SS disease"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "848"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0005283"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0019402"
+            }
+          ],
+          "trait_name": "beta Thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "178330"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0700299"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0007705"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "140700"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0005511"
+            }
+          ],
+          "trait_name": "Heinz body anemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "231226"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "848"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1858990"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011381"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603902"
+            }
+          ],
+          "trait_name": "Dominant beta-thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0019025"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0020989"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "141749"
+            }
+          ],
+          "trait_name": "Hereditary persistence of fetal hemoglobin"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "2133"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0238159"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0016243"
+            }
+          ],
+          "trait_name": "Hemoglobin E disease"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0950123"
+            },
+            {
+              "db_source": "MeSH",
+              "db_id": "D030342"
+            }
+          ],
+          "trait_name": "Inborn genetic diseases"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN169374"
+            }
+          ],
+          "trait_name": "not specified"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C3661900"
+            }
+          ],
+          "trait_name": "not provided"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "848"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0005283"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0019402"
+            }
+          ],
+          "trait_name": "beta Thalassemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "232"
+            },
+            {
+              "db_source": "Orphanet",
+              "db_id": "275752"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002895"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0011382"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "603903"
+            }
+          ],
+          "trait_name": "Hb SS disease"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "673"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C1970028"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0021024"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "611162"
+            }
+          ],
+          "trait_name": "Malaria, susceptibility to"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0002871"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0002280"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0001903"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0001926"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0003136"
+            },
+            {
+              "db_source": "Human Phenotype Ontology",
+              "db_id": "HP:0005509"
+            }
+          ],
+          "trait_name": "Anemia"
+        }
+      ]
+    },
+    "variation_set": [
+      {
+        "measure_id": "30200",
+        "variation_xrefs": [
+          {
+            "db_source": "ClinGen",
+            "db_id": "CA124838"
+          },
+          {
+            "db_source": "Genetic Testing Registry (GTR)",
+            "db_id": "GTR000556525"
+          },
+          {
+            "db_source": "Genetic Testing Registry (GTR)",
+            "db_id": "GTR000562181"
+          },
+          {
+            "db_source": "Genetic Testing Registry (GTR)",
+            "db_id": "GTR000613596"
+          },
+          {
+            "db_source": "UniProtKB",
+            "db_id": "P68871#VAR_002907"
+          },
+          {
+            "db_source": "OMIM",
+            "db_id": "141900.0071"
+          },
+          {
+            "db_source": "OMIM",
+            "db_id": "141900.0276"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "33950507"
+          },
+          {
+            "db_source": "ClinVar",
+            "db_id": "446739"
+          },
+          {
+            "db_source": "ClinVar",
+            "db_id": "3777010"
+          }
+        ],
+        "variation_name": "NM_000518.5(HBB):c.79G>A (p.Glu27Lys)",
+        "cdna_change": "c.79G>A",
+        "aliases": [
+          "E26K",
+          "CD 26 GAG>AAG [Glu>Lys]",
+          "Hb E"
+        ],
+        "variation_loc": [
+          {
+            "status": "current",
+            "assembly_name": "GRCh38",
+            "chr": "11",
+            "band": "11p15.4",
+            "start": "5226943",
+            "stop": "5226943",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "5226943",
+            "display_stop": "5226943",
+            "assembly_acc_ver": "GCF_000001405.38",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          },
+          {
+            "status": "previous",
+            "assembly_name": "GRCh37",
+            "chr": "11",
+            "band": "11p15.4",
+            "start": "5248173",
+            "stop": "5248173",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "5248173",
+            "display_stop": "5248173",
+            "assembly_acc_ver": "GCF_000001405.25",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          }
+        ],
+        "allele_freq_set": [
+          {
+            "source": "The Genome Aggregation Database (gnomAD)",
+            "value": "0.00006",
+            "minor_allele": ""
+          },
+          {
+            "source": "The Genome Aggregation Database (gnomAD), exomes",
+            "value": "0.00016",
+            "minor_allele": ""
+          },
+          {
+            "source": "Exome Aggregation Consortium (ExAC)",
+            "value": "0.00029",
+            "minor_allele": ""
+          },
+          {
+            "source": "Trans-Omics for Precision Medicine (TOPMed)",
+            "value": "0.00007",
+            "minor_allele": ""
+          },
+          {
+            "source": "The Genome Aggregation Database (gnomAD)",
+            "value": "0.00041",
+            "minor_allele": ""
+          },
+          {
+            "source": "The Genome Aggregation Database (gnomAD), exomes",
+            "value": "0.00025",
+            "minor_allele": ""
+          },
+          {
+            "source": "1000 Genomes Project",
+            "value": "0.00280",
+            "minor_allele": "T"
+          }
+        ],
+        "variant_type": "single nucleotide variant",
+        "canonical_spdi": "NC_000011.10:5226942:C:T",
+        "common_name": ""
+      }
+    ],
+    "obj_type": "single nucleotide variant"
+  },
+  "beta-thalassemia example (HBB c.92+5G>C)": {
+    "accession": "VCV000015447",
+    "accession_version": "VCV000015447.166",
+    "title": "NM_000518.5(HBB):c.92+5G>C",
+    "germline_classification": {
+      "description": "Pathogenic",
+      "last_evaluated": "2026/04/30 00:00",
+      "review_status": "reviewed by expert panel",
+      "fda_recognized_database": "true",
+      "trait_set": [
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN322236"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0013517"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "613985"
+            }
+          ],
+          "trait_name": "Beta-thalassemia HBB/LCRB"
+        }
+      ]
+    },
+    "variation_set": [
+      {
+        "measure_id": "30486",
+        "variation_xrefs": [
+          {
+            "db_source": "Genetic Testing Registry (GTR)",
+            "db_id": "GTR000613597"
+          },
+          {
+            "db_source": "OMIM",
+            "db_id": "141900.0357"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "33915217"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "35724775"
+          },
+          {
+            "db_source": "ClinGen",
+            "db_id": "CA125310"
+          },
+          {
+            "db_source": "Genetic Testing Registry (GTR)",
+            "db_id": "GTR000556525"
+          }
+        ],
+        "variation_name": "NM_000518.5(HBB):c.92+5G>C",
+        "cdna_change": "NM_000518.5(HBB):c.92+5G>C",
+        "aliases": [
+          "IVS1-5G>C",
+          "IVS-1-5G>C",
+          "IVS I-5 (G>C)",
+          "IVS-I-5",
+          "IVS1, G-C, +5"
+        ],
+        "variation_loc": [
+          {
+            "status": "current",
+            "assembly_name": "GRCh38",
+            "chr": "11",
+            "band": "11p15.4",
+            "start": "5226925",
+            "stop": "5226925",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "5226925",
+            "display_stop": "5226925",
+            "assembly_acc_ver": "GCF_000001405.38",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          },
+          {
+            "status": "previous",
+            "assembly_name": "GRCh37",
+            "chr": "11",
+            "band": "11p15.4",
+            "start": "5248155",
+            "stop": "5248155",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "5248155",
+            "display_stop": "5248155",
+            "assembly_acc_ver": "GCF_000001405.25",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          }
+        ],
+        "allele_freq_set": [
+          {
+            "source": "The Genome Aggregation Database (gnomAD)",
+            "value": "0.00025",
+            "minor_allele": ""
+          },
+          {
+            "source": "Exome Aggregation Consortium (ExAC)",
+            "value": "0.00072",
+            "minor_allele": ""
+          },
+          {
+            "source": "The Genome Aggregation Database (gnomAD)",
+            "value": "0.00001",
+            "minor_allele": ""
+          },
+          {
+            "source": "Trans-Omics for Precision Medicine (TOPMed)",
+            "value": "0.00012",
+            "minor_allele": ""
+          },
+          {
+            "source": "1000 Genomes Project",
+            "value": "0.00120",
+            "minor_allele": "G"
+          }
+        ],
+        "variant_type": "single nucleotide variant",
+        "canonical_spdi": "NC_000011.10:5226924:C:G",
+        "common_name": ""
+      }
+    ],
+    "obj_type": "single nucleotide variant"
+  }
+}

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talktorial CG-04 (preview) | Computational Genomics</title>
+<link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../../../index.html">Home</a><a href="../../../../start-here.html">Start here</a><a href="../../../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../../../setup.html">Setup</a><a href="../../../../for-educators.html">For educators</a><a href="../../../../about.html">About</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="../">Chapter 4</a> ›</p>
+<p class="note">This is a read-only preview. To work on it, <a href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">open it in Colab</a> or <a href="CG-04.ipynb" download>download the notebook</a>.</p><div id="b6f0ddbc" class="cell markdown" data-tags="[]">
+<h1 id="cg-04-pairwise-alignment-and-database-search">CG-04: Pairwise alignment and database search</h1>
+<p><strong>Computational Genomics</strong><br />
+<strong>Instructor solution notebook</strong><br />
+Licence: <strong>CC BY-NC 4.0</strong></p>
+<hr />
+<p><strong>Estimated time:</strong> 90–150 minutes<br />
+<strong>Prerequisites:</strong> FASTA, DNA, RNA, proteins, genes, and basic Python</p>
+<p>This is training material. It is not a validated clinical pipeline.</p>
+</div>
+<div id="375cdd31" class="cell markdown" data-tags="[]">
+<h2 id="dart-learning-objectives">🎯 Learning Objectives</h2>
+<p>After completing this talktorial, you will be able to:</p>
+<ol>
+<li>Explain how substitution scores, gap penalties, and end conditions change an alignment.</li>
+<li>Trace a Needleman–Wunsch matrix and traceback for two short sequences.</li>
+<li>Run global, local, and database-search methods with standard tools.</li>
+<li>Modify a global aligner into a semi-global aligner and justify the change.</li>
+<li>Judge whether a database hit supports homology using E-value, coverage, and identity.</li>
+</ol>
+<hr />
+</div>
+<div id="d715a48d" class="cell markdown" data-tags="[]">
+<h2 id="books-background">📚 Background</h2>
+<h3 id="alignment-is-a-model">Alignment is a model</h3>
+<p>A <strong>sequence alignment</strong> places letters from two biological sequences into columns. A <strong>substitution score</strong> rewards or penalizes a pair of letters. A <strong>gap</strong> is an inserted blank that represents a possible insertion or deletion. Different scoring rules represent different assumptions.</p>
+<p>A <strong>global alignment</strong> compares sequences from end to end. A <strong>local alignment</strong> finds the best matching region. A <strong>semi-global alignment</strong> does not penalize selected end gaps. Dynamic programming fills a score matrix so that an exact best score can be found for the chosen model.</p>
+<h3 id="protein-scores-and-database-search">Protein scores and database search</h3>
+<p>A <strong>substitution matrix</strong> gives scores for replacing one amino acid with another. BLOSUM62 was built from conserved protein blocks. An <strong>affine gap penalty</strong> charges more to open a gap than to extend it. This often models one longer insertion or deletion better than many short ones.</p>
+<p>BLAST uses short matching seeds and extensions to search a database quickly. Its <strong>E-value</strong> estimates how many hits with at least that score are expected by chance for that search. A <strong>bit score</strong> is a normalized alignment score. <strong>Identity</strong> is the fraction of aligned residue pairs that match. <strong>Coverage</strong> is the fraction of the query included in the alignment. A strong hit can support common ancestry, called <strong>homology</strong>, but it does not by itself prove identical function.</p>
+<h3 id="sequence-records-and-variants">Sequence records and variants</h3>
+<p>A <strong>coding sequence (CDS)</strong> is the part of an RNA record translated into protein. An <strong>exon</strong> is a sequence retained in mature RNA. An <strong>intron</strong> is removed during RNA processing. Therefore, a mature messenger RNA record cannot display bases inside an intron.</p>
+<hr />
+</div>
+<div id="520dd513" class="cell markdown" data-tags="[]">
+<h2 id="toolbox-setup">🧰 Setup</h2>
+<p>Run the next cell as provided. In Colab, it installs the small required packages. Locally, use the supplied environment and start Jupyter in <code>CG-04/</code>.</p>
+<p>The default is offline mode: the notebook reads small public data files from <code>data/</code>. In Colab, the setup cell downloads those files from the course repository and checks each one against its sha256 checksum. Colab still needs an internet connection for this first download and for installing BLAST+.</p>
+</div>
+<div id="4413e892" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:45.479212Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:45.479212Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:46.478358Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:46.477349Z&quot;}" data-tags="[&quot;setup&quot;]">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#@title Setup: imports, mode, paths, and optional live retrieval</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> shutil</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> google.colab  <span class="co"># type: ignore</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    IN_COLAB <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ImportError</span>:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    IN_COLAB <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> IN_COLAB:</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    subprocess.check_call([</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        sys.executable, <span class="st">&quot;-m&quot;</span>, <span class="st">&quot;pip&quot;</span>, <span class="st">&quot;install&quot;</span>, <span class="st">&quot;-q&quot;</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;biopython&quot;</span>, <span class="st">&quot;matplotlib&quot;</span>, <span class="st">&quot;numpy&quot;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    ])</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    subprocess.run([<span class="st">&quot;apt-get&quot;</span>, <span class="st">&quot;-qq&quot;</span>, <span class="st">&quot;install&quot;</span>, <span class="st">&quot;-y&quot;</span>, <span class="st">&quot;ncbi-blast+&quot;</span>], check<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> Bio <span class="im">import</span> Align, Entrez, SeqIO</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> Bio.Align <span class="im">import</span> substitution_matrices</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> Bio.Seq <span class="im">import</span> Seq</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>OFFLINE <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>ENTREZ_EMAIL <span class="op">=</span> <span class="st">&quot;&quot;</span>  <span class="co"># Set your email before changing OFFLINE to False.</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>DATA_URL <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/dayanjan/AGIL-Genomics-SriLanka-Public/main/docs/chapters/cg-04/talktorial/data/&quot;</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>DATA_DIR <span class="op">=</span> Path(<span class="st">&quot;data&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> DATA_DIR.exists() <span class="kw">and</span> (Path(<span class="st">&quot;CG-04&quot;</span>) <span class="op">/</span> <span class="st">&quot;data&quot;</span>).exists():</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    DATA_DIR <span class="op">=</span> Path(<span class="st">&quot;CG-04&quot;</span>) <span class="op">/</span> <span class="st">&quot;data&quot;</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fetch_course_data(data_dir, base_url):</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Download MANIFEST.json and every file it lists; stop if a checksum does not match.&quot;&quot;&quot;</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> hashlib</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> urllib.request</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    data_dir.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    urllib.request.urlretrieve(base_url <span class="op">+</span> <span class="st">&quot;MANIFEST.json&quot;</span>, data_dir <span class="op">/</span> <span class="st">&quot;MANIFEST.json&quot;</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    listed <span class="op">=</span> json.loads((data_dir <span class="op">/</span> <span class="st">&quot;MANIFEST.json&quot;</span>).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    entries <span class="op">=</span> <span class="bu">list</span>(listed[<span class="st">&quot;files&quot;</span>]) <span class="op">+</span> [{<span class="st">&quot;name&quot;</span>: listed[<span class="st">&quot;local_blast_db&quot;</span>][<span class="st">&quot;file&quot;</span>],</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>                                        <span class="st">&quot;sha256&quot;</span>: listed[<span class="st">&quot;local_blast_db&quot;</span>][<span class="st">&quot;sha256&quot;</span>]}]</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> entry <span class="kw">in</span> entries:</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        target <span class="op">=</span> data_dir <span class="op">/</span> entry[<span class="st">&quot;name&quot;</span>]</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> target.exists():</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>            urllib.request.urlretrieve(base_url <span class="op">+</span> entry[<span class="st">&quot;name&quot;</span>], target)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        digest <span class="op">=</span> hashlib.sha256(target.read_bytes()).hexdigest()</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> digest <span class="op">!=</span> entry[<span class="st">&quot;sha256&quot;</span>]:</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>            target.unlink()</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Checksum mismatch for </span><span class="sc">{</span>entry[<span class="st">&#39;name&#39;</span>]<span class="sc">}</span><span class="ss">; run this cell again.&quot;</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Course data ready in </span><span class="sc">{</span>data_dir<span class="sc">}</span><span class="ss">/ (</span><span class="sc">{</span><span class="bu">len</span>(entries)<span class="sc">}</span><span class="ss"> files, checksums match).&quot;</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>manifest_path <span class="op">=</span> DATA_DIR <span class="op">/</span> <span class="st">&quot;MANIFEST.json&quot;</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> manifest_path.exists():</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> IN_COLAB:</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>        fetch_course_data(DATA_DIR, DATA_URL)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Could not find data/MANIFEST.json. Start Jupyter in the CG-04 folder of the &quot;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;chapter kit, or download the data folder from &quot;</span> <span class="op">+</span> DATA_URL</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>manifest <span class="op">=</span> json.loads(manifest_path.read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>protein_sources <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> manifest[<span class="st">&quot;sources&quot;</span>] <span class="cf">if</span> s.get(<span class="st">&quot;db&quot;</span>) <span class="op">==</span> <span class="st">&quot;protein&quot;</span>]</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>mrna_source <span class="op">=</span> <span class="bu">next</span>(s <span class="cf">for</span> s <span class="kw">in</span> manifest[<span class="st">&quot;sources&quot;</span>] <span class="cf">if</span> s.get(<span class="st">&quot;db&quot;</span>) <span class="op">==</span> <span class="st">&quot;nuccore&quot;</span>)</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>clinvar_sources <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> manifest[<span class="st">&quot;sources&quot;</span>] <span class="cf">if</span> s.get(<span class="st">&quot;db&quot;</span>) <span class="op">==</span> <span class="st">&quot;clinvar&quot;</span>]</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> require_live_email():</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> ENTREZ_EMAIL <span class="kw">or</span> <span class="st">&quot;@&quot;</span> <span class="kw">not</span> <span class="kw">in</span> ENTREZ_EMAIL:</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Set ENTREZ_EMAIL before using live mode.&quot;</span>)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    Entrez.email <span class="op">=</span> ENTREZ_EMAIL</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_protein_records():</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Load the manifest proteins from the cache or retrieve those same accessions.&quot;&quot;&quot;</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> OFFLINE:</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">list</span>(SeqIO.parse(DATA_DIR <span class="op">/</span> <span class="st">&quot;hbb_orthologs_protein.fasta&quot;</span>, <span class="st">&quot;fasta&quot;</span>))</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>    require_live_email()</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    accessions <span class="op">=</span> <span class="st">&quot;,&quot;</span>.join(s[<span class="st">&quot;accession&quot;</span>] <span class="cf">for</span> s <span class="kw">in</span> protein_sources)</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Entrez.efetch(db<span class="op">=</span><span class="st">&quot;protein&quot;</span>, <span class="bu">id</span><span class="op">=</span>accessions, rettype<span class="op">=</span><span class="st">&quot;fasta&quot;</span>, retmode<span class="op">=</span><span class="st">&quot;text&quot;</span>) <span class="im">as</span> handle:</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">list</span>(SeqIO.parse(handle, <span class="st">&quot;fasta&quot;</span>))</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_mrna_record():</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Load the annotated mRNA from the cache or retrieve the manifest accession.&quot;&quot;&quot;</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> OFFLINE:</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> SeqIO.read(DATA_DIR <span class="op">/</span> <span class="st">&quot;hbb_human_mrna.gb&quot;</span>, <span class="st">&quot;genbank&quot;</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    require_live_email()</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Entrez.efetch(</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>        db<span class="op">=</span><span class="st">&quot;nuccore&quot;</span>, <span class="bu">id</span><span class="op">=</span>mrna_source[<span class="st">&quot;accession&quot;</span>], rettype<span class="op">=</span><span class="st">&quot;gb&quot;</span>, retmode<span class="op">=</span><span class="st">&quot;text&quot;</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>    ) <span class="im">as</span> handle:</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> SeqIO.read(handle, <span class="st">&quot;genbank&quot;</span>)</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mode: </span><span class="sc">{</span><span class="st">&#39;OFFLINE&#39;</span> <span class="cf">if</span> OFFLINE <span class="cf">else</span> <span class="st">&#39;LIVE&#39;</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Data directory: </span><span class="sc">{</span>DATA_DIR<span class="sc">.</span>resolve()<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Manifest retrieval date: </span><span class="sc">{</span>manifest[<span class="st">&#39;retrieved&#39;</span>]<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+</div>
+<div id="243db436" class="cell markdown" data-tags="[]">
+<h2 id="microscope-guided-inquiry-1-load-beta-globin-proteins">🔬 Guided Inquiry 1: Load beta-globin proteins</h2>
+<h3 id="context">Context</h3>
+<p>An <strong>ortholog</strong> is a gene in another species that descended from the same gene in their shared ancestor. We will inspect six RefSeq beta-globin protein records listed in the data manifest.</p>
+<h3 id="your-task">Your Task</h3>
+<ol>
+<li>Load all cached FASTA records with <code>load_protein_records()</code>.</li>
+<li>Extract each accession, organism from the square brackets, and sequence length.</li>
+<li>Check every record against <code>protein_sources</code> from the manifest.</li>
+</ol>
+<h3 id="hints">Hints</h3>
+<ul>
+<li><code>record.description</code> contains the organism in square brackets.</li>
+<li>Ask your AI assistant how to use a regular expression for the last bracketed phrase.</li>
+</ul>
+<h3 id="checkpoint">Checkpoint</h3>
+<ul>
+<li>Assert that there are six records.</li>
+<li>Assert that each accession, length, and organism matches the manifest.</li>
+</ul>
+<p>📝 <strong>Lab Notebook:</strong> Record the length range and one reason to inspect metadata before alignment.</p>
+</div>
+<div id="22e48ed7" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:46.482586Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:46.481873Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:46.492874Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:46.491862Z&quot;}" data-tags="[&quot;inquiry&quot;]">
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div>
+</div>
+<div id="289f4329" class="cell markdown" data-tags="[]">
+<h2 id="microscope-guided-inquiry-2-implement-needlemanwunsch">🔬 Guided Inquiry 2: Implement Needleman–Wunsch</h2>
+<h3 id="context">Context</h3>
+<p>Needleman–Wunsch is a global dynamic-programming algorithm. Each matrix cell stores the best score for two sequence prefixes. The traceback records which earlier cell produced that score.</p>
+<h3 id="your-task">Your Task</h3>
+<ol>
+<li>Initialize the first row and column with linear gap costs.</li>
+<li>fill each cell from diagonal, up, or left moves.</li>
+<li>Trace back from the bottom-right cell and print the matrix and alignment.</li>
+<li>Compare the score with Biopython <code>PairwiseAligner</code> under the same rules.</li>
+</ol>
+<h3 id="hints">Hints</h3>
+<ul>
+<li>Use match <code>+1</code>, mismatch <code>-1</code>, and gap <code>-2</code>.</li>
+<li>On a tie, a fixed priority such as diagonal, up, left makes output reproducible.</li>
+</ul>
+<h3 id="checkpoint">Checkpoint</h3>
+<ul>
+<li>Assert that the hand-coded score equals the Biopython score.</li>
+<li>Confirm that both complete short sequences appear in the traceback.</li>
+</ul>
+<p>📝 <strong>Lab Notebook:</strong> Trace one cell by hand and record its three candidate scores.</p>
+</div>
+<div id="3000fa45" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:46.496876Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:46.495872Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:46.510877Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:46.509866Z&quot;}" data-tags="[&quot;inquiry&quot;]">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div>
+</div>
+<div id="9c52a158" class="cell markdown" data-tags="[]">
+<h2 id="microscope-guided-inquiry-3-compare-global-and-local-protein-alignment">🔬 Guided Inquiry 3: Compare global and local protein alignment</h2>
+<h3 id="context">Context</h3>
+<p>Human and zebrafish beta-globin proteins have related sequences. We will compare global and local modes with BLOSUM62 and two affine-gap settings. Identity is calculated only where both sequences supply a residue.</p>
+<h3 id="your-task">Your Task</h3>
+<ol>
+<li>Select the human and zebrafish sequences using manifest organisms.</li>
+<li>Run global and local alignment for two gap settings.</li>
+<li>Tabulate score, identity, and human-sequence coverage.</li>
+<li>Explain why mode and penalties change the result.</li>
+</ol>
+<h3 id="hints">Hints</h3>
+<ul>
+<li>Use <code>substitution_matrices.load("BLOSUM62")</code>.</li>
+<li>An affine model has separate open and extension penalties.</li>
+</ul>
+<h3 id="checkpoint">Checkpoint</h3>
+<ul>
+<li>Produce four result rows.</li>
+<li>Assert that identity and coverage lie from 0 to 1.</li>
+</ul>
+<p>📝 <strong>Lab Notebook:</strong> Explain which setting answers an end-to-end comparison question best.</p>
+</div>
+<div id="d1d253a5" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:46.530311Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:46.530311Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:46.546518Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:46.546518Z&quot;}" data-tags="[&quot;inquiry&quot;]">
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div>
+</div>
+<div id="4cf2cbe5" class="cell markdown" data-tags="[]">
+<h2 id="microscope-guided-inquiry-4-modify-the-aligner-for-semi-global-alignment">🔬 Guided Inquiry 4: Modify the aligner for semi-global alignment</h2>
+<h3 id="context">Context</h3>
+<p>Sometimes a short sequence is expected to occur inside a longer sequence. Semi-global alignment can make terminal gaps free while still penalizing internal gaps.</p>
+<h3 id="your-task">Your Task</h3>
+<ol>
+<li>Change first-row and first-column initialization to zero.</li>
+<li>Start traceback at the best cell on the last row or last column.</li>
+<li>Preserve unmatched terminal letters without charging for them.</li>
+<li>State a biological question for which this end condition is appropriate.</li>
+</ol>
+<h3 id="hints">Hints</h3>
+<ul>
+<li>The recurrence inside the matrix is unchanged.</li>
+<li>Keep internal gap penalties at <code>-2</code>.</li>
+</ul>
+<h3 id="checkpoint">Checkpoint</h3>
+<ul>
+<li>Align <code>GATTACA</code> and <code>TTAC</code> with match <code>+2</code>, mismatch <code>-1</code>, gap <code>-2</code>.</li>
+<li>Assert that the score is 8 because <code>TTAC</code> occurs as a complete internal match.</li>
+</ul>
+<p>📝 <strong>Lab Notebook:</strong> Explain why free end gaps are a model choice, not a universally better score.</p>
+</div>
+<div id="a25ef76d" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:46.550431Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:46.550431Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:46.563172Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:46.562160Z&quot;}" data-tags="[&quot;inquiry&quot;]">
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div>
+</div>
+<div id="66365fc9" class="cell markdown" data-tags="[]">
+<h2 id="microscope-guided-inquiry-5-search-a-protein-database-with-blast">🔬 Guided Inquiry 5: Search a protein database with BLAST+</h2>
+<h3 id="context">Context</h3>
+<p>BLAST finds short high-scoring <strong>seeds</strong>, extends them into alignments, and reports each hit with an E-value. Here you run the real BLAST+ program on your own computer. The database is small: every reviewed globin-family protein in UniProtKB/Swiss-Prot, plus 800 unrelated human proteins as <strong>decoys</strong> (proteins we do not expect to match). Building and searching it takes a few seconds and needs no internet.</p>
+<p>A good scientist also asks what chance alone produces. So you will search twice: once with human beta-globin, and once with a <strong>shuffled</strong> copy of the same sequence. Shuffling keeps the amino-acid composition but destroys the order, so any hit it finds is a chance hit.</p>
+<h3 id="your-task">Your Task</h3>
+<ol>
+<li>Build the BLAST database from <code>data/cg04_teachdb.fasta</code> with <code>makeblastdb</code>.</li>
+<li>Search it with <code>blastp</code>, using human beta-globin as the query and an E-value cut-off of 10.</li>
+<li>Make a table with accession, organism, identity, query coverage, E-value and bit score.</li>
+<li>Label each hit as globin or decoy, and count both groups below E = 0.001.</li>
+<li>Repeat the search with a shuffled query. Compare the best E-value of the two searches.</li>
+</ol>
+<h3 id="hints">Hints</h3>
+<ul>
+<li>Ask <code>blastp</code> for tabular output: <code>-outfmt "6 sacc stitle pident length qstart qend qlen evalue bitscore"</code>.</li>
+<li>Query coverage is <code>(qend - qstart + 1) / qlen</code>.</li>
+<li><code>makeblastdb</code> fails on some systems when the folder path contains spaces, so build the database in a temporary folder (<code>tempfile.mkdtemp()</code>).</li>
+</ul>
+<h3 id="checkpoint">Checkpoint</h3>
+<ul>
+<li>A <em>Homo sapiens</em> beta-globin hit has 100% identity over the full query.</li>
+<li>No decoy has an E-value below 0.001.</li>
+<li>The shuffled query has no hit below E = 0.001.</li>
+</ul>
+<p>📝 <strong>Lab Notebook:</strong> Choose one hit with E below 0.001 and one hit with E above 1. For each, say whether it supports homology, using E-value, identity and coverage together.</p>
+</div>
+<div id="46b71eae" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:46.566172Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:46.566172Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:50.435937Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:50.434691Z&quot;}" data-tags="[&quot;inquiry&quot;]">
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div>
+</div>
+<div id="f32e5984" class="cell markdown" data-tags="[]">
+<h2 id="microscope-guided-inquiry-6-place-public-variants-on-the-sequence">🔬 Guided Inquiry 6: Place public variants on the sequence</h2>
+<h3 id="context">Context</h3>
+<p>The GenBank CDS feature tells us where translation starts in the mature mRNA. HGVS <code>c.79</code> means CDS base 79, counted from 1. The notation <code>c.92+5</code> means five bases into the intron after CDS base 92. That intronic base is absent from mature mRNA.</p>
+<p>Variant descriptions, classifications, and review status below must come from the cached ClinVar JSON. This exercise is about sequence representation, not clinical interpretation.</p>
+<h3 id="your-task">Your Task</h3>
+<ol>
+<li>Read both ClinVar entries and print their title, classification, and review status.</li>
+<li>Use the GenBank CDS feature to locate c.79 and the end of exon 1.</li>
+<li>Apply c.79G&gt;A, translate reference and variant CDS, and report the codon and amino-acid change.</li>
+<li>Verify the protein position and change against the ClinVar title.</li>
+<li>Explain why c.92+5 cannot be displayed in the mature mRNA and align the two proteins.</li>
+</ol>
+<h3 id="hints">Hints</h3>
+<ul>
+<li>Convert a 1-based CDS coordinate <code>c</code> to Python index <code>c - 1</code> within the CDS.</li>
+<li>The exon feature end is exclusive in Python coordinates.</li>
+</ul>
+<h3 id="checkpoint">Checkpoint</h3>
+<ul>
+<li>Assert the reference base at c.79 is G.</li>
+<li>Assert the protein change is Glu to Lys at position 27, counting initiator Met as 1.</li>
+<li>Assert that this notation occurs in the title read from JSON.</li>
+</ul>
+<p>📝 <strong>Lab Notebook:</strong> Record the mRNA coordinate of c.79 and explain why genomic sequence is needed for c.92+5.</p>
+</div>
+<div id="b894da31" class="cell code" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-28T03:44:50.463138Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T03:44:50.462499Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T03:44:50.482420Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T03:44:50.481276Z&quot;}" data-tags="[&quot;inquiry&quot;]">
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div>
+</div>
+<div id="1277f1ad" class="cell markdown" data-tags="[]">
+<hr />
+<h2 id="white_check_mark-checkpoint">✅ Checkpoint</h2>
+<p>Before moving on, confirm you can:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Explain global, local, and semi-global end conditions.</label></li>
+<li><label><input type="checkbox" />Trace and verify a Needleman–Wunsch score.</label></li>
+<li><label><input type="checkbox" />Apply BLOSUM62 and affine gap penalties.</label></li>
+<li><label><input type="checkbox" />Run BLAST+ locally and read E-value, bit score, identity, and coverage without overclaiming.</label></li>
+<li><label><input type="checkbox" />Distinguish CDS, exon, intron, and mature-mRNA coordinates.</label></li>
+</ul>
+<p>Your lab notebook should include one traced matrix cell, the four alignment comparisons, a semi-global use case, a BLAST-hit judgment with its shuffled control, and the variant coordinate explanation.</p>
+<hr />
+</div>
+<div id="cd739029" class="cell markdown" data-tags="[]">
+<h2 id="thinking-reflection">🤔 Reflection</h2>
+<p>Answer these in your lab notebook:</p>
+<ol>
+<li>How does an alignment score depend on the biological question and scoring model?</li>
+<li>Why can two optimal tracebacks differ while their score is the same?</li>
+<li>Which evidence in a BLAST result supports homology, and what can it not prove?</li>
+<li>When would free terminal gaps be misleading?</li>
+<li>Why is a transcript record insufficient for locating an intronic variant?</li>
+</ol>
+<hr />
+</div>
+<div id="bbf90b7b" class="cell markdown" data-tags="[]">
+<h2 id="open_book-further-reading">📖 Further Reading</h2>
+<ul>
+<li>Needleman, S. B., &amp; Wunsch, C. D. (1970). <em>A general method applicable to the search for similarities in the amino acid sequence of two proteins</em>.</li>
+<li>Smith, T. F., &amp; Waterman, M. S. (1981). <em>Identification of common molecular subsequences</em>.</li>
+<li>Gotoh, O. (1982). <em>An improved algorithm for matching biological sequences</em>.</li>
+<li>Henikoff, S., &amp; Henikoff, J. G. (1992). <em>Amino acid substitution matrices from protein blocks</em>.</li>
+<li>Altschul, S. F., et al. (1990). <em>Basic local alignment search tool</em>.</li>
+<li>Altschul, S. F., et al. (1997). <em>Gapped BLAST and PSI-BLAST: a new generation of protein database search programs</em>.</li>
+</ul>
+<p>These are method-paper citations. Consult your library or an open scholarly index for access.</p>
+<hr />
+</div>
+<div id="1798284c" class="cell markdown" data-tags="[]">
+<h2 id="link-research-connection">🔗 Research Connection</h2>
+<p>Pairwise alignment is a foundation for comparing genes and proteins, checking sequence changes, and interpreting database searches. Later methods scale similar ideas to many sequences and whole genomes. The important research habit is to state the sequence question, choose a scoring model, and report the evidence without claiming more than the alignment supports.</p>
+<p>This notebook uses only open, cached records. It does not use partner or patient data. It is educational material and requires independent validation before any clinical use.</p>
+<hr />
+<p><em>CG-04 complete.</em></p>
+</div>
+
+</main>
+<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
+<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../../../about.html">About and how to cite</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 practice quiz | Computational Genomics</title>
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+
+
+    @media (max-width: 600px) {
+
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+
+
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../../index.html">Home</a><a href="../../../start-here.html">Start here</a><a href="../../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../../setup.html">Setup</a><a href="../../../for-educators.html">For educators</a><a href="../../../about.html">About</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="./">Chapter 4</a> ›</p>
+<h1>Chapter 4 practice quiz</h1><p class="note">Practice only: not graded, and no answers are given here. Answer without looking back, then check your answers against the chapter.</p>
+<h1 id="chapter-4-question-bank-student">Chapter 4 question bank —
+Student</h1>
+<h2 id="chapter-4-practice">Chapter 4 practice</h2>
+<h3
+id="two-protein-sequences-have-a-high-similarity-score.-which-conclusion-follows-most-directly">1.
+Two protein sequences have a high similarity score. Which conclusion
+follows most directly?</h3>
+<ul>
+<li><ol type="a">
+<li>They must carry out the same function in cells.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>They are identical proteins with one sequence.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>The score is evidence to assess for homology.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>They cause the same disease.</li>
+</ol></li>
+</ul>
+<h3
+id="a-gap-of-length-4-uses-an-affine-score-o-k-1e-with-o--5-and-e--1.-what-is-its-score">2.
+A gap of length 4 uses an affine score o + (k-1)e, with o = -5 and e =
+-1. What is its score?</h3>
+<ul>
+<li><ol type="a">
+<li>-9 points</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>-8 points</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>-6 points</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>-5 points</li>
+</ol></li>
+</ul>
+<h3
+id="globally-align-gcta-and-gta-with-match-2-mismatch--1-and-linear-gap--2.-enter-the-optimal-score.">3.
+Globally align GCTA and GTA with match +2, mismatch -1, and linear gap
+-2. Enter the optimal score.</h3>
+<h3
+id="during-global-traceback-two-moves-give-the-same-stored-value.-what-should-be-reported">4.
+During global traceback, two moves give the same stored value. What
+should be reported?</h3>
+<ul>
+<li><ol type="a">
+<li>The matrix is invalid.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Only the move with fewer gaps is correct.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>The score must be recalculated with local alignment.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>More than one alignment may be co-optimal.</li>
+</ol></li>
+</ul>
+<h3
+id="use-smith-waterman-to-align-catt-and-atg-with-match-2-mismatch--1-and-linear-gap--2.-enter-the-highest-matrix-value.">5.
+Use Smith-Waterman to align CATT and ATG with match +2, mismatch -1, and
+linear gap -2. Enter the highest matrix value.</h3>
+<h3
+id="which-change-converts-the-global-cell-rule-into-the-smith-waterman-cell-rule">6.
+Which change converts the global cell rule into the Smith-Waterman cell
+rule?</h3>
+<ul>
+<li><ol type="a">
+<li>Add zero as a candidate in every cell.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Double every mismatch penalty.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Start traceback only at the bottom-right cell.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Charge the first row twice.</li>
+</ol></li>
+</ul>
+<h3
+id="which-settings-make-short-x-fit-end-to-end-inside-longer-y-in-the-chapters-semi-global-method-select-all-that-apply.">7.
+Which settings make short x fit end to end inside longer y in the
+chapter’s semi-global method? Select all that apply.</h3>
+<ul>
+<li><ol type="a">
+<li>Set the first row to zero.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Keep the first column as multiples of the gap score.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Take the best value in the last row.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Add zero to every cell recurrence.</li>
+</ol></li>
+</ul>
+<h3
+id="only-the-optimal-score-is-needed-for-two-long-sequences.-which-memory-change-follows-from-the-recurrence">8.
+Only the optimal score is needed for two long sequences. Which memory
+change follows from the recurrence?</h3>
+<ul>
+<li><ol type="a">
+<li>Store only the main diagonal.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Store the input sequences twice.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Keep two score rows, but lose ordinary traceback pointers.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Keep every cell and remove substitution scores.</li>
+</ol></li>
+</ul>
+<h3 id="put-the-main-blast-stages-in-their-chapter-order.">9. Put the
+main BLAST stages in their chapter order.</h3>
+<ul>
+<li><ol type="a">
+<li>Evaluate final alignments with scores and E-values.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Find qualifying word hits.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Extend promising hits into alignments.</li>
+</ol></li>
+</ul>
+<h3
+id="for-a-fixed-query-and-alignment-score-the-searched-database-becomes-ten-times-larger.-what-happens-to-e">10.
+For a fixed query and alignment score, the searched database becomes ten
+times larger. What happens to E?</h3>
+<ul>
+<li><ol type="a">
+<li>It becomes ten times larger.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>It becomes ten times smaller.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>It stays fixed because the score is fixed.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>It becomes the bit score.</li>
+</ol></li>
+</ul>
+<h3
+id="which-observations-should-be-read-together-when-judging-a-blast-hit-in-this-chapter-select-all-that-apply.">11.
+Which observations should be read together when judging a BLAST hit in
+this chapter? Select all that apply.</h3>
+<ul>
+<li><ol type="a">
+<li>Query coverage</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Percent identity</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>E-value</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Accession number</li>
+</ol></li>
+</ul>
+<h3
+id="a-hit-has-high-identity-but-covers-only-a-small-part-of-the-query.-explain-what-claim-it-may-support-and-what-claim-it-does-not-support.">12.
+A hit has high identity but covers only a small part of the query.
+Explain what claim it may support and what claim it does not
+support.</h3>
+<h2 id="chapter-4-check">Chapter 4 check</h2>
+<h3
+id="a-whole-gene-and-a-short-internal-fragment-are-being-compared.-which-model-best-asks-where-the-full-fragment-fits">13.
+A whole gene and a short internal fragment are being compared. Which
+model best asks where the full fragment fits?</h3>
+<ul>
+<li><ol type="a">
+<li>Global alignment of both full sequences</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Semi-global alignment with free overhangs of the gene</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Local alignment that may discard part of the fragment</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Identity counting without gap scores</li>
+</ol></li>
+</ul>
+<h3
+id="globally-align-agct-and-act-with-match-1-mismatch--1-and-linear-gap--2.-enter-the-optimal-score.">14.
+Globally align AGCT and ACT with match +1, mismatch -1, and linear gap
+-2. Enter the optimal score.</h3>
+<h3
+id="a-global-matrix-aligns-sequences-of-lengths-7-and-5.-how-many-cells-does-it-contain-including-boundaries">15.
+A global matrix aligns sequences of lengths 7 and 5. How many cells does
+it contain, including boundaries?</h3>
+<ul>
+<li><ol type="a">
+<li>35 cells</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>42 cells</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>48 cells</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>56 cells</li>
+</ol></li>
+</ul>
+<h3
+id="fit-gtc-inside-aagtcca-by-semi-global-alignment.-put-gtc-down-the-rows.-use-match-2-mismatch--1-and-linear-gap--2.-enter-the-best-last-row-score.">16.
+Fit GTC inside AAGTCCA by semi-global alignment. Put GTC down the rows.
+Use match +2, mismatch -1, and linear gap -2. Enter the best last-row
+score.</h3>
+<h3
+id="why-can-blast-miss-a-real-weak-similarity-that-exact-smith-waterman-could-find">17.
+Why can BLAST miss a real weak similarity that exact Smith-Waterman
+could find?</h3>
+<ul>
+<li><ol type="a">
+<li>BLAST never uses substitution scores.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Smith-Waterman finds hits only from exact word matches.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>BLAST reports only global alignments of whole sequences.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>The weak region may lack the qualifying seed trigger.</li>
+</ol></li>
+</ul>
+<h3
+id="a-query-has-length-120-residues-the-database-has-40000000-residues-and-the-bit-score-is-38.-using-e-m-n-2-s-enter-e-rounded-to-four-decimal-places.">18.
+A query has length 120 residues, the database has 40,000,000 residues,
+and the bit score is 38. Using E = m n 2^(-S’), enter E rounded to four
+decimal places.</h3>
+<h3
+id="two-searches-have-the-same-search-space.-hit-x-has-one-more-bit-than-hit-y.-how-do-their-e-values-compare">19.
+Two searches have the same search space. Hit X has one more bit than hit
+Y. How do their E-values compare?</h3>
+<ul>
+<li><ol type="a">
+<li>X has half the E-value of Y.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>X has twice the E-value of Y.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Both E-values must equal zero.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Both E-values are unchanged.</li>
+</ol></li>
+</ul>
+<h3
+id="which-details-should-be-recorded-so-a-blast-search-can-be-interpreted-later-select-all-that-apply.">20.
+Which details should be recorded so a BLAST search can be interpreted
+later? Select all that apply.</h3>
+<ul>
+<li><ol type="a">
+<li>Program and task</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Database name and version</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Search date</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Learner’s name</li>
+</ol></li>
+</ul>
+<h3
+id="a-protein-hit-has-e-2e-20-and-high-query-coverage.-which-statement-is-best-supported">21.
+A protein hit has E = 2e-20 and high query coverage. Which statement is
+best supported?</h3>
+<ul>
+<li><ol type="a">
+<li>The proteins must perform the same task.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>The variant in either protein causes disease.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>The hit gives strong evidence for homology.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>The sequences have the same length.</li>
+</ol></li>
+</ul>
+<h3
+id="describe-how-to-change-a-global-dynamic-programming-implementation-into-a-semi-global-method-that-fits-short-x-inside-long-y.">22.
+Describe how to change a global dynamic-programming implementation into
+a semi-global method that fits short x inside long y.</h3>
+<h3
+id="clinvar-lists-hbe-both-as-codon-26-and-as-p.glu27lys.-why-do-the-two-numbers-differ">23.
+ClinVar lists HbE both as codon 26 and as p.Glu27Lys. Why do the two
+numbers differ?</h3>
+<ul>
+<li><ol type="a">
+<li>They come from two different transcripts of HBB.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>One of the two records contains a typing error.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Codon 26 describes the DNA, while 27 describes the protein.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Legacy numbers skip the first methionine.</li>
+</ol></li>
+</ul>
+<h3
+id="which-change-most-directly-makes-one-long-gap-cheaper-than-several-separate-short-gaps-of-the-same-total-length">24.
+Which change most directly makes one long gap cheaper than several
+separate short gaps of the same total length?</h3>
+<ul>
+<li><ol type="a">
+<li>Use an affine gap penalty with a larger opening cost.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Use identity scoring for every residue pair.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Set every end gap to a full mismatch score.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Replace traceback with two score rows.</li>
+</ol></li>
+</ul>
+<h3
+id="use-smith-waterman-to-align-tgca-and-gct-with-match-3-mismatch--2-and-linear-gap--2.-what-is-the-highest-matrix-value">25.
+Use Smith-Waterman to align TGCA and GCT with match +3, mismatch -2, and
+linear gap -2. What is the highest matrix value?</h3>
+<ul>
+<li><ol type="a">
+<li>4 points</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>5 points</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>6 points</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>7 points</li>
+</ol></li>
+</ul>
+<h3
+id="a-blast-hit-is-significant-and-covers-most-of-the-query.-write-a-careful-conclusion-and-name-two-limits-of-that-conclusion.">26.
+A BLAST hit is significant and covers most of the query. Write a careful
+conclusion and name two limits of that conclusion.</h3>
+<nav class="pager"><a href="read.html">‹ The chapter</a><a href="./#step-investigate">Next: the talktorial ›</a></nav>
+</main>
+<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
+<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../../about.html">About and how to cite</a></div></footer>
+</body>
+</html>

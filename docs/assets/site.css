@@ -1,0 +1,73 @@
+/* Computational Genomics course site. System fonts, no web fonts, no external requests. */
+:root {
+  --ink: #1b1f24; --muted: #57606a; --line: #d8dee4; --bg: #ffffff; --soft: #f5f7f9;
+  --accent: #0b6e4f; --accent-soft: #e6f2ed; --warn-soft: #fff6e0; --warn: #8a5a00;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", Arial, sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: .5rem; }
+
+header.site { border-bottom: 1px solid var(--line); background: var(--soft); }
+header.site .bar { max-width: 60rem; margin: 0 auto; padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; }
+header.site .brand { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
+header.site nav a { text-decoration: none; color: var(--ink); padding: .2rem 0; }
+header.site nav a[aria-current="page"] { border-bottom: 3px solid var(--accent); }
+header.site nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+main.wide { max-width: 52rem; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 .8rem; }
+h2 { font-size: 1.35rem; margin-top: 2rem; }
+h3 { font-size: 1.1rem; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; }
+pre { background: var(--soft); padding: .8rem; overflow-x: auto; border-radius: 6px; max-width: 100%; }
+div.sourceCode { overflow-x: auto; max-width: 100%; }
+pre > code.sourceCode { white-space: pre; }
+a, p code, li code { overflow-wrap: anywhere; }
+.crumbs { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
+.crumbs a { color: var(--muted); }
+.lede { font-size: 1.12rem; color: #2b3138; }
+.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: .6rem 1.1rem; border-radius: 6px; font-weight: 600; margin: .2rem .4rem .2rem 0; }
+.btn.secondary { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.size { color: var(--muted); font-size: .9rem; }
+span.size { white-space: nowrap; }
+.note { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: .7rem 1rem; border-radius: 4px; margin: 1rem 0; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1.1rem; margin: 1rem 0; }
+
+/* Numbered student path on a chapter page */
+ol.steps { list-style: none; padding: 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1.1rem .7rem 3.6rem; margin: 1rem 0; position: relative; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 1rem; top: .9rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+ol.steps > li.done { background: var(--accent-soft); }
+ol.steps h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+.time { color: var(--muted); font-size: .95rem; font-weight: 400; }
+label.check { display: inline-flex; gap: .5rem; align-items: center; margin-top: .4rem; font-size: .95rem; cursor: pointer; }
+label.check input { width: 1.2rem; height: 1.2rem; }
+.progress { font-weight: 600; }
+
+/* Chapter reading page: keep the book's boxes readable */
+.chapter-body figure { margin: 1.5rem 0; }
+.chapter-body figcaption { font-size: .92rem; color: var(--muted); }
+.chapter-body div[class] { margin: 1rem 0; }
+.chapter-body .learning-objectives, .chapter-body .key-concept, .chapter-body .clinical-pearl,
+.chapter-body .practice-pearl, .chapter-body .try-it, .chapter-body .case-study {
+  border-left: 4px solid var(--accent); background: var(--soft); padding: .6rem 1rem; border-radius: 4px;
+}
+nav.pager { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; }
+
+footer.site { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
+footer.site div { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+@media (max-width: 480px) { body { font-size: 16px; } h1 { font-size: 1.6rem; } ol.steps > li { padding-left: 3.2rem; } }
+@media print { header.site, footer.site, label.check, nav.pager { display: none; } }

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "Computational Genomics: From Sequence to Clinic (open AGIL course materials)"
+message: "If you use these materials, please cite them as below."
+type: software
+authors:
+  - family-names: "Wijesinghe"
+    given-names: "Dayanjan S."
+    orcid: "https://orcid.org/0000-0002-2124-5109"
+    affiliation: "Virginia Commonwealth University"
+repository-code: "https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public"
+url: "https://dayanjan.github.io/AGIL-Genomics-SriLanka-Public/"
+abstract: >-
+  Open course materials for a computational genomics course for computer-science
+  undergraduates, taught with AI-Guided Inquiry Learning (AGIL): textbook chapters,
+  lecture slides, AI-generated audio overviews, practice quizzes and talktorial
+  notebooks with intentionally empty code cells. This release contains a sample
+  chapter (Chapter 4, pairwise alignment and database search).
+keywords:
+  - computational genomics
+  - bioinformatics education
+  - AI in education
+  - guided inquiry
+  - open educational resources
+license: CC-BY-NC-4.0
+version: "0.1.0"
+date-released: "2026-11-28"
+references:
+  - type: article
+    title: "AI-Guided Inquiry Learning (AGIL): A Pedagogical Synthesis for Computational Drug Discovery Education"
+    authors:
+      - family-names: "Wijesinghe"
+        given-names: "Dayanjan S."
+    year: 2026
+    doi: "10.35542/osf.io/k45fs_v1"
+    notes: "EdArXiv preprint"

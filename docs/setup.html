@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup | Computational Genomics</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="index.html">Computational Genomics</a><nav aria-label="Main"><a href="index.html">Home</a><a href="start-here.html">Start here</a><a href="chapters/cg-04/">Chapter 4</a><a href="setup.html" aria-current="page">Setup</a><a href="for-educators.html">For educators</a><a href="about.html">About</a></nav></div></header>
+<main id="main">
+<h1 id="setup">Setup</h1>
+<p>You can work in <strong>Google Colab</strong> or on <strong>your own computer</strong>. Both use the same notebook.</p>
+<h2 id="option-a-google-colab-nothing-to-install">Option A: Google Colab (nothing to install)</h2>
+<ol type="1">
+<li>On the chapter page, click <strong>Open in Colab</strong>. You need a Google account and an internet connection.</li>
+<li>Run the <strong>Setup</strong> cell first. It installs the Python packages and NCBI BLAST+, then downloads the chapter’s small data files and checks each one against its checksum. This takes one to two minutes.</li>
+<li><strong>Save a copy to your Drive</strong> (File, then Save a copy in Drive). Colab deletes your work when the session ends if you do not save it.</li>
+</ol>
+<h2 id="option-b-your-own-computer-download-once-then-work-offline">Option B: your own computer (download once, then work offline)</h2>
+<ol type="1">
+<li><p>Download the <strong>chapter kit</strong> (a .zip file) from the chapter page and unzip it. It holds the notebook, its data, the chapter PDF, the slides and the practice quiz.</p></li>
+<li><p>Install Python 3.11 or newer, then install the packages:</p>
+<pre><code>python -m pip install jupyterlab biopython matplotlib numpy</code></pre></li>
+<li><p>Install <strong>NCBI BLAST+</strong> for the database-search inquiry. Installers for Windows, macOS and Linux are at <a href="https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/" class="uri">https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/</a>. On Ubuntu or Debian you can instead run <code>sudo apt-get install ncbi-blast+</code>.</p></li>
+<li><p>Open a terminal in the kit’s <code>CG-04</code> folder and run <code>jupyter lab</code>. Open <code>CG-04.ipynb</code>.</p></li>
+</ol>
+<p>If BLAST+ is installed but the notebook cannot find it, set the environment variable <code>BLAST_BIN</code> to the folder that holds <code>blastp</code> before starting Jupyter. Without BLAST+, the notebook explains how to install it and skips that one inquiry; everything else still works.</p>
+<h2 id="offline-and-live-modes">Offline and live modes</h2>
+<p>The notebook starts in <strong>offline mode</strong>: it reads the public data files that come with it, so your results match the chapter. Live mode (<code>OFFLINE = False</code>) fetches the same records from NCBI and needs your email address in <code>ENTREZ_EMAIL</code>, as NCBI asks. Live results can change over time.</p>
+<h2 id="low-bandwidth-tips">Low-bandwidth tips</h2>
+<ul>
+<li>Download the chapter kit once, on a good connection, and then work offline.</li>
+<li>Every download link shows its size.</li>
+<li>The audio overview is optional; its transcript is on the same page.</li>
+</ul>
+
+</main>
+<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
+<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="about.html">About and how to cite</a></div></footer>
+</body>
+</html>

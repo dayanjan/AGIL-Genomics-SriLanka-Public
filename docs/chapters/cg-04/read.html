@@ -1,0 +1,1977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Pairwise alignment and database search | Computational Genomics</title>
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../../index.html">Home</a><a href="../../../start-here.html">Start here</a><a href="../../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../../setup.html">Setup</a><a href="../../../for-educators.html">For educators</a><a href="../../../about.html">About</a></nav></div></header>
+<main id="main">
+<p class="crumbs"><a href="./">Chapter 4</a> ›</p>
+<p class="size">Also as <a href="chapter.pdf">PDF</a> (927 KB).</p><div class="chapter-body">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-4-pairwise-alignment-and-database-search"
+id="toc-chapter-4-pairwise-alignment-and-database-search">Chapter 4:
+Pairwise Alignment and Database Search</a>
+<ul>
+<li><a href="#opening-vignette" id="toc-opening-vignette">Opening
+vignette</a></li>
+<li><a href="#chapter-outline" id="toc-chapter-outline">Chapter
+outline</a></li>
+<li><a href="#learning-objectives" id="toc-learning-objectives">Learning
+objectives</a></li>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#alignment-as-a-model-question-assumptions-score"
+id="toc-alignment-as-a-model-question-assumptions-score">4.1 Alignment
+as a model: question, assumptions, score</a></li>
+<li><a href="#substitution-matrices-and-gap-penalties"
+id="toc-substitution-matrices-and-gap-penalties">4.2 Substitution
+matrices and gap penalties</a>
+<ul>
+<li><a href="#why-identity-scoring-is-too-crude"
+id="toc-why-identity-scoring-is-too-crude">Why identity scoring is too
+crude</a></li>
+<li><a href="#dayhoff-model-matrices-and-blosum"
+id="toc-dayhoff-model-matrices-and-blosum">Dayhoff-model matrices and
+BLOSUM</a></li>
+<li><a href="#choosing-a-matrix" id="toc-choosing-a-matrix">Choosing a
+matrix</a></li>
+<li><a href="#gap-penalties" id="toc-gap-penalties">Gap
+penalties</a></li>
+<li><a href="#end-gaps" id="toc-end-gaps">End gaps</a></li>
+<li><a href="#affine-gaps-in-algorithms-and-tools"
+id="toc-affine-gaps-in-algorithms-and-tools">Affine gaps in algorithms
+and tools</a></li>
+</ul></li>
+<li><a href="#global-alignment-the-needleman-wunsch-recurrence"
+id="toc-global-alignment-the-needleman-wunsch-recurrence">4.3 Global
+alignment: the Needleman-Wunsch recurrence</a>
+<ul>
+<li><a href="#the-dynamic-programming-idea"
+id="toc-the-dynamic-programming-idea">The dynamic-programming
+idea</a></li>
+<li><a href="#the-recurrence" id="toc-the-recurrence">The
+recurrence</a></li>
+<li><a href="#traceback-and-ties" id="toc-traceback-and-ties">Traceback
+and ties</a></li>
+<li><a href="#a-short-implementation" id="toc-a-short-implementation">A
+short implementation</a></li>
+</ul></li>
+<li><a href="#local-and-semi-global-alignment"
+id="toc-local-and-semi-global-alignment">4.4 Local and semi-global
+alignment</a>
+<ul>
+<li><a href="#smith-waterman-the-local-alignment"
+id="toc-smith-waterman-the-local-alignment">Smith-Waterman: the local
+alignment</a></li>
+<li><a
+href="#semi-global-alignment-fitting-a-short-sequence-into-a-long-one"
+id="toc-semi-global-alignment-fitting-a-short-sequence-into-a-long-one">Semi-global
+alignment: fitting a short sequence into a long one</a></li>
+</ul></li>
+<li><a href="#complexity-memory-and-how-exact-method-costs-scale"
+id="toc-complexity-memory-and-how-exact-method-costs-scale">4.5
+Complexity, memory and how exact-method costs scale</a></li>
+<li><a href="#seeds-and-heuristics-how-blast-works"
+id="toc-seeds-and-heuristics-how-blast-works">4.6 Seeds and heuristics:
+how BLAST works</a>
+<ul>
+<li><a href="#from-score-to-significance"
+id="toc-from-score-to-significance">From score to significance</a></li>
+</ul></li>
+<li><a href="#reading-an-alignment-and-a-hit-list-without-overclaiming"
+id="toc-reading-an-alignment-and-a-hit-list-without-overclaiming">4.7
+Reading an alignment and a hit list without overclaiming</a>
+<ul>
+<li><a href="#homology-and-the-e-value"
+id="toc-homology-and-the-e-value">Homology and the E-value</a></li>
+<li><a href="#homology-is-not-function"
+id="toc-homology-is-not-function">Homology is not function</a></li>
+<li><a href="#coverage-and-identity"
+id="toc-coverage-and-identity">Coverage and identity</a></li>
+<li><a href="#records-you-will-meet"
+id="toc-records-you-will-meet">Records you will meet</a></li>
+</ul></li>
+<li><a href="#key-terms" id="toc-key-terms">Key terms</a></li>
+<li><a href="#chapter-summary" id="toc-chapter-summary">Chapter
+summary</a></li>
+<li><a href="#practice-problems" id="toc-practice-problems">Practice
+problems</a></li>
+<li><a href="#review-questions" id="toc-review-questions">Review
+questions</a></li>
+<li><a href="#case-study" id="toc-case-study">Case study</a>
+<ul>
+<li><a href="#case-study-locating-hbe-and-ivs1-5-on-the-hbb-reference"
+id="toc-case-study-locating-hbe-and-ivs1-5-on-the-hbb-reference">Case
+study: locating HbE and IVS1-5 on the <em>HBB</em> reference</a></li>
+</ul></li>
+<li><a href="#further-reading" id="toc-further-reading">Further
+reading</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+<!-- CANONICAL-CHAPTER -->
+<!-- TOPIC: Pairwise alignment and database search -->
+<!-- PATHS: A, B -->
+<section id="chapter-4-pairwise-alignment-and-database-search"
+class="level1">
+<h1>Chapter 4: Pairwise Alignment and Database Search</h1>
+<section id="opening-vignette" class="level2">
+<h2>Opening vignette</h2>
+<div class="callout-box chapter-vignette" aria-label="Chapter Opening Scenario">
+<div class="callout-body">
+<p>Nethmi Rathnayake is in her final year of a computing degree. She
+grew up in Kurunegala and writes most of her code in Python. This term,
+she joins a small university genomics project. Her first task sounds
+simple.</p>
+<p>A senior student hands her a short stretch of DNA letters copied from
+a public database. “Is this the beta-globin gene?” she is asked. Then
+comes a second question. “This copy differs from the reference by one
+letter. Does that matter?”</p>
+<p>Nethmi knows how to compare two strings and has written edit-distance
+code. She soon sees that “is this the same gene?” is not a question
+about equal strings. The sequences may represent the same gene with a
+small change. They may be distant relatives or an unrelated chance
+match. She must align them, score the alignment, and interpret the
+score.</p>
+<p>How can a computer decide whether two sequences are similar enough to
+say something about biology, and what can it never say?</p>
+</div>
+</div>
+</section>
+<section id="chapter-outline" class="level2">
+<h2>Chapter outline</h2>
+<ul>
+<li>4.1 Alignment as a model: question, assumptions, score</li>
+<li>4.2 Substitution matrices and gap penalties</li>
+<li>4.3 Global alignment: the Needleman-Wunsch recurrence</li>
+<li>4.4 Local and semi-global alignment</li>
+<li>4.5 Complexity, memory and how exact-method costs scale</li>
+<li>4.6 Seeds and heuristics: how BLAST works</li>
+<li>4.7 Reading an alignment and a hit list without overclaiming</li>
+</ul>
+</section>
+<section id="learning-objectives" class="level2">
+<h2>Learning objectives</h2>
+<div class="callout-box learning-objectives" role="note" aria-label="Learning Objectives">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x1F3AF;</span><span>LEARNING OBJECTIVES</span></div>
+<div class="callout-body">
+<p>After studying this chapter, you should be able to:</p>
+<ol type="1">
+<li><strong>Explain</strong> how substitution matrices, gap penalties
+and end conditions change an alignment score.</li>
+<li><strong>Trace</strong> the Needleman-Wunsch and Smith-Waterman
+matrices and tracebacks for two short sequences.</li>
+<li><strong>Run</strong> pairwise alignments and BLAST searches with
+standard tools and retrieve the matching database records.</li>
+<li><strong>Modify</strong> a global-alignment implementation into a
+semi-global or affine-gap variant and justify the change for a stated
+biological question.</li>
+<li><strong>Judge</strong> whether a BLAST hit supports a claim of
+homology, using its E-value, coverage and identity.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="introduction" class="level2">
+<h2>Introduction</h2>
+<p>Many sequence analyses in this book start by lining up two sequences.
+A pairwise alignment places one sequence above another so that matching
+letters share a column. Gaps mark extra letters. The alignment models
+how two sequences may have changed from a common ancestor, and its score
+shows how well the model fits.</p>
+<p>This chapter supports three later topics. Chapter 5 extends pairwise
+alignment to many sequences and builds trees from the result. Chapter 12
+maps millions of short sequencing reads to a reference. That task
+repeats pairwise alignment at a large scale. Chapter 14 begins variant
+interpretation by placing a variant correctly on a reference sequence.
+The scores, recurrences, and limits introduced here apply throughout
+those chapters.</p>
+<p>Our running example comes from Sri Lanka. Beta-thalassemia is a group
+of inherited blood disorders caused by changes in the beta-globin gene
+(<em>HBB</em>). Premawardhana and colleagues call thalassemia “the
+commonest monogenic disease in Sri Lanka” <span class="citation"
+data-cites="Premawardhana2019">(1)</span>. Sri Lanka has run a national
+thalassemia prevention programme since 2005/2006, which involves
+identifying carriers and increasing national awareness <span
+class="citation" data-cites="Premawardhana2019">(1)</span>. In a study
+of 620 patients from seven centres in Sri Lanka (1,240 alleles), three
+beta-globin mutations accounted for 84.5% of alleles: IVSI-5 (G→C) for
+56.2%, IVSI-1 (G→A) for 15.2% and hemoglobin E for 13.1% <span
+class="citation" data-cites="Fisher2003">(2)</span>. An allele is one
+version of a gene or site. These percentages describe the patients
+studied, not every community. Papers write IVSI-5 or IVS1-5 for a change
+at the fifth base of intron 1. An intron is a stretch of a gene removed
+from the RNA before translation. IVS means intervening sequence. HbE is
+a variant form of hemoglobin. In the Sri Lankan patients studied by de
+Silva and colleagues, the HbE mutation interacted with IVS1-5 (G→C) or
+IVS1-1 (G→A) to produce HbE/beta thalassemia, which was projected to
+account for about 40% of future patients and was described as having a
+variable course <span class="citation"
+data-cites="deSilva2000">(3)</span>. Elsewhere, HbE can also combine
+with other beta-thalassemia alleles.</p>
+<p>These facts give the exercises context. This is training material,
+not a clinical pipeline. It uses public records, no patient data, and
+makes no clinical decisions. Chapter 14 covers clinical variant
+interpretation.</p>
+</section>
+<section id="alignment-as-a-model-question-assumptions-score"
+class="level2">
+<h2>4.1 Alignment as a model: question, assumptions, score</h2>
+<p>Nethmi has two sequences on her screen and asks whether they are
+related. To answer, she must first align them.</p>
+<p>A pairwise alignment writes two sequences one above the other. Gap
+symbols (<code>-</code>) let related positions share a column. Each
+column is a match, mismatch, or gap. A match contains the same residue
+in both rows. A mismatch contains different residues. A gap pairs a
+residue with a gap symbol. A residue is one building block of a
+sequence. It is a nucleotide in DNA or an amino acid in a protein.</p>
+<p>An alignment is not a fact about the sequences. It is an answer to a
+question under chosen assumptions. The score states those assumptions.
+Each column earns or loses points, and the alignment score is their sum.
+A higher score means that the alignment fits the scoring rules better.
+Different rules can produce a different best alignment.</p>
+<p>The rules come from a model of evolution. Over time, residues are
+replaced by other residues, and short stretches are inserted or deleted.
+A scoring scheme says how costly each event should be. Henikoff and
+Henikoff wrote that protein-sequence alignment methods typically measure
+similarity using a substitution matrix containing scores for every
+possible exchange of one amino acid for another <span class="citation"
+data-cites="Henikoff1992">(4)</span>. A substitution matrix is a table
+of scores, one for each pair of residues. Pearson adds that the ends of
+local alignments can depend on the scoring matrix used <span
+class="citation" data-cites="Pearson2013">(5)</span>. So the matrix is
+not a neutral detail. It shapes the answer.</p>
+<p>Similarity measures how alike two sequences are under a given score.
+Homology means that they descend from a common ancestor. A score varies,
+but sequences are either homologous or not. Pearson states that homology
+can be inferred when two sequences share statistically significant
+excess similarity, and that failing to find significant similarity in a
+search does not imply non-homology <span class="citation"
+data-cites="Pearson2013">(5)</span>. Similarity is evidence for
+homology, not proof. A weak score does not prove that two sequences are
+unrelated.</p>
+<div class="callout-box callout-key-concept" role="note" aria-label="Key Concept">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2139;&#xFE0F;</span><span>KEY CONCEPT</span></div>
+<div class="callout-body">
+<p>An alignment score is the output of a model. The model has three
+parts, plus the end conditions you choose: the question we ask, the
+substitution scores for matches and mismatches, and the cost of gaps.
+Similarity is what the score measures. Homology is a conclusion about
+ancestry that we may draw from significant similarity, but never from
+the score alone.</p>
+</div>
+</div>
+<p>Section 4.2 explains how to choose scores. Section 4.3 then finds the
+alignment that maximises their total.</p>
+</section>
+<section id="substitution-matrices-and-gap-penalties" class="level2">
+<h2>4.2 Substitution matrices and gap penalties</h2>
+<section id="why-identity-scoring-is-too-crude" class="level3">
+<h3>Why identity scoring is too crude</h3>
+<p>The simplest scheme rewards a match and penalises a mismatch. This
+can suit DNA, which has four letters, but is too crude for proteins.
+Twenty amino acids differ in size, charge, and shape. For example,
+leucine and isoleucine have similar properties. Leucine and aspartate
+have more different properties. Identity scoring treats both
+replacements alike. A substitution matrix instead gives each amino-acid
+pair its own score.</p>
+</section>
+<section id="dayhoff-model-matrices-and-blosum" class="level3">
+<h3>Dayhoff-model matrices and BLOSUM</h3>
+<p>The first widely used scores came from the Dayhoff model. Henikoff
+and Henikoff wrote that the most widely used matrices were based on the
+Dayhoff model of evolutionary rates <span class="citation"
+data-cites="Henikoff1992">(4)</span>. These are PAM matrices, named for
+“point accepted mutation.” The name refers to a protein change that
+survives and is passed on. Each PAM matrix represents a different amount
+of evolutionary change.</p>
+<p>Henikoff and Henikoff took another route. Their matrices were built
+from about 2,000 blocks of aligned sequence segments, which together
+characterised more than 500 groups of related proteins <span
+class="citation" data-cites="Henikoff1992">(4)</span>. They reported
+marked improvements in alignments and in searches using queries from
+those groups <span class="citation"
+data-cites="Henikoff1992">(4)</span>. A block is a short, ungapped
+stretch of aligned protein sequences from related proteins. The
+resulting matrices are called BLOSUM, short for BLOcks SUbstitution
+Matrix. Each score compares how often two residues share a column with
+how often chance would produce that pair.</p>
+<figure>
+<img src="figures/fig04_03_blosum62.png" style="width:62.0%"
+alt="Figure 4.1. The BLOSUM62 substitution matrix drawn as a heat map. Each cell is the score for aligning the residue in that row with the residue in that column, and the colour bar gives the score. Matrix as distributed in Biopython." />
+<figcaption aria-hidden="true">Figure 4.1. The BLOSUM62 substitution
+matrix drawn as a heat map. Each cell is the score for aligning the
+residue in that row with the residue in that column, and the colour bar
+gives the score. Matrix as distributed in Biopython.</figcaption>
+</figure>
+</section>
+<section id="choosing-a-matrix" class="level3">
+<h3>Choosing a matrix</h3>
+<p>A matrix number is part of its name, such as BLOSUM62 or BLOSUM50.
+Pearson states that BLASTP uses BLOSUM62 and SSEARCH and FASTA use
+BLOSUM50, and describes both matrices as designed to detect very distant
+similarities with relatively low penalties for mismatched residues <span
+class="citation" data-cites="Pearson2013">(5)</span>. BLASTP is the
+protein-query program in the Basic Local Alignment Search Tool (BLAST)
+family. SSEARCH and FASTA are other search programs. Section 4.6
+explains BLAST in detail. The matrix is a setting that you can change.
+Its choice depends on the expected evolutionary distance between the
+sequences.</p>
+<p>For DNA, we may use +1 for a match and -1 for a mismatch. These
+illustrative values depend on the question.</p>
+</section>
+<section id="gap-penalties" class="level3">
+<h3>Gap penalties</h3>
+<p>A gap marks an insertion in one sequence or a deletion in the other.
+Its penalty is a negative score for that event. We use two schemes.</p>
+<p>A <strong>linear</strong> gap penalty charges <span
+class="math inline"><em>g</em></span> for every gap position, so a gap
+of length <span class="math inline"><em>k</em></span> costs <span
+class="math inline"><em>k</em><em>g</em></span>. The method is simple.
+However, it treats each position as a separate event even when one event
+removes several residues.</p>
+<p>An <strong>affine</strong> gap penalty charges more to open a gap
+than to extend it. It uses gap-open and gap-extend scores. A long gap
+then costs less per position and represents one event of length <span
+class="math inline"><em>k</em></span>.</p>
+<p><strong>Table 4.1. Linear and affine gap scoring</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Score of a gap of length <span
+class="math inline"><em>k</em></span></th>
+<th>What it models</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td><span class="math inline"><em>k</em> × <em>g</em></span></td>
+<td>Each gap position is its own event</td>
+<td>The method must be simple, or gaps are short</td>
+</tr>
+<tr>
+<td>Affine</td>
+<td><span
+class="math inline"><em>o</em> + (<em>k</em> − 1) × <em>e</em></span></td>
+<td>One event of length <span class="math inline"><em>k</em></span></td>
+<td>Long insertions or deletions are plausible</td>
+</tr>
+</tbody>
+</table>
+<p>In Table 4.1, <span class="math inline"><em>g</em></span> is the
+score per gap position, <span class="math inline"><em>o</em></span>
+opens a gap, and <span class="math inline"><em>e</em></span> extends it.
+Both <span class="math inline"><em>o</em></span> and <span
+class="math inline"><em>e</em></span> are normally negative. Programs
+count the first gap position differently. Some use <span
+class="math inline"><em>o</em> + <em>k</em> × <em>e</em></span>, so
+check the documentation before comparing scores.</p>
+</section>
+<section id="end-gaps" class="level3">
+<h3>End gaps</h3>
+<p>End gaps occur at the start or end of an alignment, often when one
+sequence is longer. We may charge them in full, charge less, or charge
+nothing. The choice depends on the question. Whole-gene comparisons may
+need full charges because a long end gap can represent a difference. A
+fragment fitted inside a longer sequence may need free end gaps because
+overhangs are expected.</p>
+</section>
+<section id="affine-gaps-in-algorithms-and-tools" class="level3">
+<h3>Affine gaps in algorithms and tools</h3>
+<p>Gotoh published a paper titled “An improved algorithm for matching
+biological sequences” in 1982 <span class="citation"
+data-cites="Gotoh1982">(6)</span>. Biopython lists Gotoh as a
+three-state pairwise-alignment algorithm available through
+PairwiseAligner <span class="citation"
+data-cites="BiopythonPairwise2025">(7)</span>. “Three-state” refers to
+the fact that, to score an affine gap, the algorithm must remember
+whether the previous column ended in a match, a gap in one sequence, or
+a gap in the other. We keep one score table for each state.</p>
+<p>For <span class="math inline"><em>x</em></span> of length <span
+class="math inline"><em>n</em></span> and <span
+class="math inline"><em>y</em></span> of length <span
+class="math inline"><em>m</em></span>, let <span
+class="math inline"><em>M</em>(<em>i</em>, <em>j</em>)</span> end with
+<span class="math inline"><em>x</em><sub><em>i</em></sub></span>
+opposite <span
+class="math inline"><em>y</em><sub><em>j</em></sub></span>. Let <span
+class="math inline"><em>X</em>(<em>i</em>, <em>j</em>)</span> end with
+<span class="math inline"><em>x</em><sub><em>i</em></sub></span>
+opposite a gap in <span class="math inline"><em>y</em></span>, and let
+<span class="math inline"><em>Y</em>(<em>i</em>, <em>j</em>)</span> end
+with <span class="math inline"><em>y</em><sub><em>j</em></sub></span>
+opposite a gap in <span class="math inline"><em>x</em></span>. For <span
+class="math inline"><em>o</em>, <em>e</em> &lt; 0</span>, and a gap of
+length <span class="math inline"><em>k</em></span> scored as <span
+class="math inline"><em>o</em> + (<em>k</em> − 1)<em>e</em></span>:</p>
+<p><span
+class="math display"><em>M</em>(<em>i</em>, <em>j</em>) = <em>s</em>(<em>x</em><sub><em>i</em></sub>, <em>y</em><sub><em>j</em></sub>) + max {<em>M</em>(<em>i</em> − 1, <em>j</em> − 1), <em>X</em>(<em>i</em> − 1, <em>j</em> − 1), <em>Y</em>(<em>i</em> − 1, <em>j</em> − 1)},</span></p>
+<p><span
+class="math display"><em>X</em>(<em>i</em>, <em>j</em>) = max {<em>M</em>(<em>i</em> − 1, <em>j</em>) + <em>o</em>, <em>X</em>(<em>i</em> − 1, <em>j</em>) + <em>e</em>},</span></p>
+<p><span
+class="math display"><em>Y</em>(<em>i</em>, <em>j</em>) = max {<em>M</em>(<em>i</em>, <em>j</em> − 1) + <em>o</em>, <em>Y</em>(<em>i</em>, <em>j</em> − 1) + <em>e</em>}.</span></p>
+<p>For global alignment, use <span
+class="math inline"><em>M</em>(0, 0) = 0</span>; set <span
+class="math inline"><em>M</em>(<em>i</em>, 0) = <em>M</em>(0, <em>j</em>) = −∞</span>
+for <span class="math inline"><em>i</em>, <em>j</em> &gt; 0</span>,
+<span
+class="math inline"><em>X</em>(<em>i</em>, 0) = <em>o</em> + (<em>i</em> − 1)<em>e</em></span>,
+and <span
+class="math inline"><em>Y</em>(0, <em>j</em>) = <em>o</em> + (<em>j</em> − 1)<em>e</em></span>;
+all other boundary values are <span class="math inline">−∞</span>.</p>
+<p>The final score is <span
+class="math inline">max {<em>M</em>(<em>n</em>, <em>m</em>), <em>X</em>(<em>n</em>, <em>m</em>), <em>Y</em>(<em>n</em>, <em>m</em>)}</span>.
+Opening a gap directly from the other gap state is disallowed in this
+simple form.</p>
+<p>Biopython’s pairwise aligner defines an affine gap score using
+separate gap-opening and gap-extension scores and provides collective
+attributes for end-gap, open-end-gap, and extend-end-gap scores <span
+class="citation" data-cites="BiopythonPairwise2025">(7)</span>. Because
+these are separate settings, you can make end gaps cheaper than internal
+gaps. This is a direct way to express the end-gap choice above.</p>
+<div class="callout-box callout-try-it" role="note" aria-label="Try It Yourself">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x270D;&#xFE0F;</span><span>TRY IT YOURSELF 4.1: GAP AND SUBSTITUTION SCORES</span></div>
+<div class="callout-body">
+<p>Score this DNA alignment under two schemes. Use match +2 and mismatch
+-1 in both.</p>
+<pre><code>x:  A C G T T G C A
+y:  A C - - T G G A</code></pre>
+<p>Columns 3 and 4 pair G and T in <span
+class="math inline"><em>x</em></span> with gaps in <span
+class="math inline"><em>y</em></span>; column 7 pairs C with G.</p>
+<p>Scheme 1 (linear): each gap position scores -2. Scheme 2 (affine): a
+gap of length <span class="math inline"><em>k</em></span> scores <span
+class="math inline">−4 − (<em>k</em> − 1) × 1</span>.</p>
+<ol type="a">
+<li><p>Find the score under each scheme. Say which scheme gives the
+higher score for this alignment, and why.</p></li>
+<li><p>Change the gap in <span class="math inline"><em>y</em></span> so
+that it is split into two gaps of length 1. You may move one residue.
+Which scheme punishes this change more?</p></li>
+<li><p>Use this illustrative mini-matrix. These values are not taken
+from BLOSUM62.</p></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>L</th>
+<th>I</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L</strong></td>
+<td>+4</td>
+<td>+2</td>
+<td>-4</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>+2</td>
+<td>+4</td>
+<td>-3</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>-4</td>
+<td>-3</td>
+<td>+6</td>
+</tr>
+</tbody>
+</table>
+<p>Score the ungapped protein alignment <code>L I D L</code> over
+<code>I I D D</code>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="global-alignment-the-needleman-wunsch-recurrence"
+class="level2">
+<h2>4.3 Global alignment: the Needleman-Wunsch recurrence</h2>
+<section id="the-dynamic-programming-idea" class="level3">
+<h3>The dynamic-programming idea</h3>
+<p>Suppose we want the best alignment of sequences <span
+class="math inline"><em>x</em></span> and <span
+class="math inline"><em>y</em></span>, with lengths <span
+class="math inline"><em>n</em></span> and <span
+class="math inline"><em>m</em></span>. The number of possible alignments
+grows rapidly, so listing them all is impractical. Dynamic programming
+solves small problems first and stores their answers. It then builds
+each larger solution from smaller solutions that are already
+available.</p>
+<p>Needleman and Wunsch described “a general method applicable to the
+search for similarities in the amino acid sequence of two proteins” in
+1970 <span class="citation" data-cites="Needleman1970">(8)</span>. Their
+approach fills a table and reads the answer from it. Biopython lists
+Needleman-Wunsch among the algorithms of its PairwiseAligner class <span
+class="citation" data-cites="BiopythonPairwise2025">(7)</span>. A global
+alignment covers both sequences from their first residue to their last.
+In Biopython, the default global alignment is an optimal alignment over
+the whole length of target and query <span class="citation"
+data-cites="BiopythonPairwise2025">(7)</span>.</p>
+</section>
+<section id="the-recurrence" class="level3">
+<h3>The recurrence</h3>
+<p>Let <span
+class="math inline"><em>F</em>(<em>i</em>, <em>j</em>)</span> be the
+best score for aligning the first <span
+class="math inline"><em>i</em></span> residues of <span
+class="math inline"><em>x</em></span> with the first <span
+class="math inline"><em>j</em></span> residues of <span
+class="math inline"><em>y</em></span>. Let <span
+class="math inline"><em>s</em>(<em>x</em><sub><em>i</em></sub>, <em>y</em><sub><em>j</em></sub>)</span>
+be the substitution score for a pair, and let <span
+class="math inline"><em>g</em></span> be the linear gap score. Then</p>
+<p><span class="math display">$$F(i,j) = \max \begin{cases} F(i-1,j-1) +
+s(x_i, y_j) \\ F(i-1,j) + g \\ F(i,j-1) + g \end{cases}$$</span></p>
+<p>Each line describes the last alignment column. The first ends with
+<span class="math inline"><em>x</em><sub><em>i</em></sub></span>
+opposite <span
+class="math inline"><em>y</em><sub><em>j</em></sub></span>. The second
+ends with <span
+class="math inline"><em>x</em><sub><em>i</em></sub></span> opposite a
+gap. The third ends with <span
+class="math inline"><em>y</em><sub><em>j</em></sub></span> opposite a
+gap. We take the best score of these three options.</p>
+<p>We need starting values. Aligning <span
+class="math inline"><em>i</em></span> residues against nothing means
+<span class="math inline"><em>i</em></span> gaps, so <span
+class="math inline"><em>F</em>(<em>i</em>, 0) = <em>i</em><em>g</em></span>.
+In the same way, <span
+class="math inline"><em>F</em>(0, <em>j</em>) = <em>j</em><em>g</em></span>,
+and <span class="math inline"><em>F</em>(0, 0) = 0</span>. These
+boundary conditions charge end gaps in full, as an ordinary gap.</p>
+<p>We fill the table row by row, moving from left to right. Each cell
+uses the filled diagonal, upper, and left neighbours. The bottom-right
+value <span
+class="math inline"><em>F</em>(<em>n</em>, <em>m</em>)</span> is the
+score of the whole global alignment.</p>
+</section>
+<section id="traceback-and-ties" class="level3">
+<h3>Traceback and ties</h3>
+<p>The score alone does not show the alignment, so traceback recovers
+it. Start at <span class="math inline">(<em>n</em>, <em>m</em>)</span>
+and follow the option that produced each value. A diagonal move pairs
+<span class="math inline"><em>x</em><sub><em>i</em></sub></span> with
+<span class="math inline"><em>y</em><sub><em>j</em></sub></span>. An
+upward move pairs <span
+class="math inline"><em>x</em><sub><em>i</em></sub></span> with a gap. A
+leftward move pairs a gap with <span
+class="math inline"><em>y</em><sub><em>j</em></sub></span>. Stop at
+<span class="math inline">(0, 0)</span>.</p>
+<p>Sometimes two options give the same value. Then several alignments
+share the best score. They are co-optimal. A program must choose one, or
+report all. We use a fixed tie-break rule: prefer the diagonal move,
+then up, then left. Another rule gives a different, equally good
+alignment. Never treat one co-optimal alignment as the only truth.</p>
+<div class="callout-box callout-worked-example" role="note" aria-label="Worked Example">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x270F;&#xFE0F;</span><span>WORKED EXAMPLE 4.1: ALIGNING ACGTC WITH AGTC</span></div>
+<div class="callout-body">
+<p>Align <span class="math inline"><em>x</em></span> = ACGTC with <span
+class="math inline"><em>y</em></span> = AGTC. Use match +1, mismatch -1
+and gap -2. These values are illustrative. Rows are <span
+class="math inline"><em>x</em></span> and columns are <span
+class="math inline"><em>y</em></span>. Boundary cells are <span
+class="math inline"><em>F</em>(<em>i</em>, 0) = −2<em>i</em></span> and
+<span
+class="math inline"><em>F</em>(0, <em>j</em>) = −2<em>j</em></span>.</p>
+<p><em>Score matrix for Worked Example 4.1 (rows: x, columns:
+y).</em></p>
+<table>
+<thead>
+<tr>
+<th>x  y</th>
+<th>-</th>
+<th>A</th>
+<th>G</th>
+<th>T</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>-</strong></td>
+<td>0</td>
+<td>-2</td>
+<td>-4</td>
+<td>-6</td>
+<td>-8</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>-2</td>
+<td>1</td>
+<td>-1</td>
+<td>-3</td>
+<td>-5</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>-4</td>
+<td>-1</td>
+<td>0</td>
+<td>-2</td>
+<td>-2</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>-6</td>
+<td>-3</td>
+<td>0</td>
+<td>-1</td>
+<td>-3</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>-8</td>
+<td>-5</td>
+<td>-2</td>
+<td>1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>-10</td>
+<td>-7</td>
+<td>-4</td>
+<td>-1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>As an example, take the cell for C (row 2) and G (column 2). The
+diagonal option is <span
+class="math inline"><em>F</em>(1, 1) + <em>s</em>(<em>C</em>, <em>G</em>) = 1 − 1 = 0</span>.
+The up option is <span
+class="math inline"><em>F</em>(1, 2) − 2 = −3</span>. The left option is
+<span class="math inline"><em>F</em>(2, 1) − 2 = −3</span>. The maximum
+is 0.</p>
+<p>The optimal score is <span
+class="math inline"><em>F</em>(5, 4) = 2</span>. Traceback gives the
+path <span
+class="math inline">(5, 4) → (4, 3) → (3, 2) → (2, 1) → (1, 1) → (0, 0)</span>.
+The moves are diagonal, diagonal, diagonal, up, diagonal. The alignment
+is:</p>
+<pre><code>x:  A C G T C
+y:  A - G T C</code></pre>
+<p>Column 2 pairs C in <span class="math inline"><em>x</em></span> with
+a gap in <span class="math inline"><em>y</em></span>; the other columns
+are matches.</p>
+<p>It has four matches (+4) and one gap (-2), so the score is 2. Cell
+<span class="math inline">(3, 4)</span> has a tie between its diagonal
+and left options. That cell is not on the optimal path, so here the
+optimal alignment is unique.</p>
+</div>
+</div>
+<figure>
+<img src="figures/fig04_01_dp_global.png" style="width:62.0%"
+alt="Figure 4.2. The score matrix of Worked Example 4.1 (ACGTC down the rows, AGTC across the columns; match +1, mismatch -1, gap -2). Hatched cells and arrows mark the traceback from the corner score of 2 back to the top-left cell." />
+<figcaption aria-hidden="true">Figure 4.2. The score matrix of Worked
+Example 4.1 (ACGTC down the rows, AGTC across the columns; match +1,
+mismatch -1, gap -2). Hatched cells and arrows mark the traceback from
+the corner score of 2 back to the top-left cell.</figcaption>
+</figure>
+</section>
+<section id="a-short-implementation" class="level3">
+<h3>A short implementation</h3>
+<p>The code below fills the table and performs the traceback. It uses
+the tie-break rule above: diagonal first, then up, then left.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nw(x, y, s<span class="op">=</span><span class="kw">lambda</span> a, b: <span class="dv">1</span> <span class="cf">if</span> a <span class="op">==</span> b <span class="cf">else</span> <span class="op">-</span><span class="dv">1</span>, g<span class="op">=-</span><span class="dv">2</span>):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    n, m <span class="op">=</span> <span class="bu">len</span>(x), <span class="bu">len</span>(y)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    F <span class="op">=</span> [[<span class="dv">0</span>] <span class="op">*</span> (m <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        F[i][<span class="dv">0</span>] <span class="op">=</span> i <span class="op">*</span> g</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        F[<span class="dv">0</span>][j] <span class="op">=</span> j <span class="op">*</span> g</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, m <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            F[i][j] <span class="op">=</span> <span class="bu">max</span>(F[i<span class="op">-</span><span class="dv">1</span>][j<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> s(x[i<span class="op">-</span><span class="dv">1</span>], y[j<span class="op">-</span><span class="dv">1</span>]),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                          F[i<span class="op">-</span><span class="dv">1</span>][j] <span class="op">+</span> g, F[i][j<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> g)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    a, b, i, j <span class="op">=</span> <span class="st">&quot;&quot;</span>, <span class="st">&quot;&quot;</span>, n, m</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">or</span> j <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="kw">and</span> j <span class="kw">and</span> F[i][j] <span class="op">==</span> F[i<span class="op">-</span><span class="dv">1</span>][j<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> s(x[i<span class="op">-</span><span class="dv">1</span>], y[j<span class="op">-</span><span class="dv">1</span>]):</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            a, b, i, j <span class="op">=</span> x[i<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> a, y[j<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> b, i <span class="op">-</span> <span class="dv">1</span>, j <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> i <span class="kw">and</span> F[i][j] <span class="op">==</span> F[i<span class="op">-</span><span class="dv">1</span>][j] <span class="op">+</span> g:</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            a, b, i <span class="op">=</span> x[i<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> a, <span class="st">&quot;-&quot;</span> <span class="op">+</span> b, i <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            a, b, j <span class="op">=</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a, y[j<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> b, j <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> F[n][m], a, b</span></code></pre></div>
+<p>Calling <code>nw("ACGTC", "AGTC")</code> returns the score 2 and the
+alignment from Worked Example 4.1. Compare its output with your
+hand-filled table. The function stores the whole table, so it uses
+memory proportional to <span
+class="math inline"><em>n</em> × <em>m</em></span>. Section 4.5
+discusses this cost.</p>
+<div class="callout-box callout-key-concept" role="note" aria-label="Key Concept">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2139;&#xFE0F;</span><span>KEY CONCEPT</span></div>
+<div class="callout-body">
+<p>The Needleman-Wunsch recurrence fills each cell from three
+neighbours: diagonal, above and left. The corner cell holds the best
+global score. Traceback turns the table into an alignment. When options
+tie, several alignments are co-optimal, so a program needs an explicit
+tie-break rule.</p>
+</div>
+</div>
+<div class="callout-box callout-clinical-pearl" role="note" aria-label="Clinical Pearl">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2695;&#xFE0F;</span><span>PRACTICE PEARL</span></div>
+<div class="callout-body">
+<p>Test alignment code on a pair short enough to fill by hand. Compare
+every matrix cell with the program output. If the results differ, find
+the cause before using longer sequences. Print the alignment as well as
+the score. A correct score can hide an incorrect traceback.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="local-and-semi-global-alignment" class="level2">
+<h2>4.4 Local and semi-global alignment</h2>
+<p>Needleman-Wunsch aligns every residue in both sequences. This suits
+sequences expected to match end to end, not questions about one region.
+A protein may contain one conserved domain inside a longer, dissimilar
+chain. A domain is a compact region that folds and works as a unit. A
+fragment may match part of a longer sequence.</p>
+<p>DNA has two strands, so a fragment may match the reverse complement
+of a sequence; search tools such as BLAST usually check both
+strands.</p>
+<section id="smith-waterman-the-local-alignment" class="level3">
+<h3>Smith-Waterman: the local alignment</h3>
+<p>Smith and Waterman published “Identification of common molecular
+subsequences” in 1981 <span class="citation"
+data-cites="Smith1981">(9)</span>. Their idea is a small change to the
+recurrence of Section 4.3. Let <span
+class="math inline"><em>F</em>(<em>i</em>, <em>j</em>)</span> be the
+best score of an alignment ending at residue <span
+class="math inline"><em>i</em></span> of <span
+class="math inline"><em>x</em></span> and residue <span
+class="math inline"><em>j</em></span> of <span
+class="math inline"><em>y</em></span>, let <span
+class="math inline"><em>s</em>(<em>a</em>, <em>b</em>)</span> be the
+substitution score and let <span class="math inline"><em>g</em></span>
+be the (negative) score of one gap position. The local rule adds a zero
+to the maximum:</p>
+<p><span
+class="math display"><em>F</em>(<em>i</em>, <em>j</em>) = max { 0, <em>F</em>(<em>i</em> − 1, <em>j</em> − 1) + <em>s</em>(<em>x</em><sub><em>i</em></sub>, <em>y</em><sub><em>j</em></sub>), <em>F</em>(<em>i</em> − 1, <em>j</em>) + <em>g</em>, <em>F</em>(<em>i</em>, <em>j</em> − 1) + <em>g</em> }.</span></p>
+<p>This zero changes the algorithm in three ways. First, no cell is
+negative because a zero starts a new alignment after a poor stretch.
+Second, initialise the first row and first column to 0 because an
+alignment may begin anywhere. Third, the highest cell anywhere in the
+matrix is the answer, not the bottom-right cell. Traceback starts at the
+highest cell and stops when it reaches a zero. Residues outside the
+traced path remain unaligned.</p>
+<p>Biopython is a library, so you can check this behaviour in practice.
+Biopython lists Smith-Waterman among the pairwise-alignment algorithms
+of PairwiseAligner and defines a local alignment as target and query
+subsequences with the highest alignment score <span class="citation"
+data-cites="BiopythonPairwise2025">(7)</span>. The same documentation
+describes how you choose between the two models. The mode of
+PairwiseAligner can be set to global or local, and the aligner chooses
+an algorithm automatically from the gap-scoring parameters and the mode;
+its read-only algorithm attribute reports the choice, illustrated as
+“Smith-Waterman” <span class="citation"
+data-cites="BiopythonPairwise2025">(7)</span>.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> Bio <span class="im">import</span> Align</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>aligner <span class="op">=</span> Align.PairwiseAligner()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>aligner.mode <span class="op">=</span> <span class="st">&quot;local&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>aligner.match_score <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>aligner.mismatch_score <span class="op">=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>aligner.open_gap_score <span class="op">=</span> <span class="op">-</span><span class="dv">2</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>aligner.extend_gap_score <span class="op">=</span> <span class="op">-</span><span class="dv">2</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(aligner.algorithm)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>alignments <span class="op">=</span> aligner.align(<span class="st">&quot;TACGG&quot;</span>, <span class="st">&quot;ACG&quot;</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(alignments.score)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(alignments[<span class="dv">0</span>])</span></code></pre></div>
+<p>If you do not set scores, <code>PairwiseAligner</code> uses its own
+defaults, so always set the scores you intend and print them.</p>
+<p>Biopython is a freely available collection of Python libraries for a
+wide range of bioinformatics problems, developed by a mature open-source
+international collaboration of volunteers <span class="citation"
+data-cites="Cock2009">(10)</span>. If you prefer a web page to code, the
+European Molecular Biology Laboratory’s European Bioinformatics
+Institute (EMBL-EBI) offers one. Its Job Dispatcher gives free access,
+through web pages and programmatic interfaces (RESTful and SOAP-based
+APIs), to a catalogue of tools that includes alignment programs such as
+Clustal Omega, Kalign and Mafft and sequence-analysis utilities from the
+EMBOSS suite <span class="citation"
+data-cites="Madeira2024">(11)</span>. EMBOSS includes pairwise programs
+such as <code>needle</code> for global alignment and <code>water</code>
+for local alignment. Use the web form for a quick check and a script for
+anything you will repeat.</p>
+</section>
+<section
+id="semi-global-alignment-fitting-a-short-sequence-into-a-long-one"
+class="level3">
+<h3>Semi-global alignment: fitting a short sequence into a long one</h3>
+<p>Sometimes the whole of one sequence must align to only part of
+another. Let short fragment <span class="math inline"><em>x</em></span>,
+of length <span class="math inline"><em>n</em></span>, fit wherever it
+scores best along longer sequence <span
+class="math inline"><em>y</em></span>, of length <span
+class="math inline"><em>m</em></span>. The fragment must align from end
+to end. The unaligned ends of <span
+class="math inline"><em>y</em></span> cost nothing because <span
+class="math inline"><em>y</em></span> may overhang.</p>
+<p>This is semi-global, or fitting, alignment. Put <span
+class="math inline"><em>x</em></span> down the rows and <span
+class="math inline"><em>y</em></span> across the columns. Initialise the
+first row to 0, allowing the alignment to start at any column of <span
+class="math inline"><em>y</em></span>. Keep <span
+class="math inline"><em>F</em>(<em>i</em>, 0) = <em>i</em> <em>g</em></span>
+because all of <span class="math inline"><em>x</em></span> must align.
+Use the global cell rule without adding zero. The score is <span
+class="math inline">max<sub><em>j</em></sub><em>F</em>(<em>n</em>, <em>j</em>)</span>,
+so the alignment may end at any column. Traceback starts at that cell
+and stops at row 0.</p>
+<p><strong>Table 4.2. Three ways to end an alignment</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Initialisation</th>
+<th>Cell rule and traceback</th>
+<th>Typical question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global</td>
+<td>Row 0 and column 0 are multiples of <span
+class="math inline"><em>g</em></span></td>
+<td>Max of three moves; from the last cell back to (0,0)</td>
+<td>Do two similar-length sequences match end to end?</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Row 0 and column 0 are 0</td>
+<td>Max of 0 and three moves; from the highest cell until a 0</td>
+<td>Do the two sequences share a conserved region?</td>
+</tr>
+<tr>
+<td>Semi-global</td>
+<td>Row 0 is 0; column 0 is multiples of <span
+class="math inline"><em>g</em></span></td>
+<td>Max of three moves; from the best cell in the last row to row 0</td>
+<td>Where does a short fragment fit inside a long sequence?</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need three programs. A global implementation becomes local
+or semi-global by changing a few lines. Here <code>F</code> is the score
+matrix, <code>g</code> is the gap score, <span
+class="math inline"><em>n</em></span> is the length of <span
+class="math inline"><em>x</em></span>, and <span
+class="math inline"><em>m</em></span> is the length of <span
+class="math inline"><em>y</em></span>. The comments show the global
+original.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local (Smith-Waterman; x has length n, y has length m)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>F[i][<span class="dv">0</span>] <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> F[<span class="dv">0</span>][j] <span class="op">=</span> <span class="dv">0</span>            <span class="co"># was i*g and j*g</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>F[i][j] <span class="op">=</span> <span class="bu">max</span>(<span class="dv">0</span>, diag, up, left)    <span class="co"># add the 0</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">max</span>(<span class="bu">max</span>(row) <span class="cf">for</span> row <span class="kw">in</span> F)   <span class="co"># was F[n][m]</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># traceback: start at the best cell, stop when F[i][j] == 0</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Semi-global (short x down the rows, long y across)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>F[<span class="dv">0</span>][j] <span class="op">=</span> <span class="dv">0</span>                         <span class="co"># was j*g: free leading gap in y</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> <span class="bu">max</span>(F[n])                    <span class="co"># best cell in the last row</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># traceback: stop on reaching row 0</span></span></code></pre></div>
+<div class="callout-box callout-try-it" role="note" aria-label="Try It Yourself">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x270D;&#xFE0F;</span><span>TRY IT YOURSELF 4.2: A SMALL SMITH-WATERMAN MATRIX</span></div>
+<div class="callout-body">
+<p>Let <span class="math inline"><em>x</em></span> = TACGG and <span
+class="math inline"><em>y</em></span> = ACG. Use match +2, mismatch -1
+and linear gap -2. Draw the matrix with <span
+class="math inline"><em>x</em></span> down the rows and <span
+class="math inline"><em>y</em></span> across the columns. Fill it with
+the local rule, mark the highest cell, trace back to a 0 and write down
+the best local alignment and its score. Then say whether a global
+alignment of the same two sequences would score higher or lower, and
+why.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="complexity-memory-and-how-exact-method-costs-scale"
+class="level2">
+<h2>4.5 Complexity, memory and how exact-method costs scale</h2>
+<p>Each matrix cell needs a constant amount of work: three additions and
+one maximum. A matrix for lengths <span
+class="math inline"><em>n</em></span> and <span
+class="math inline"><em>m</em></span> has <span
+class="math inline">(<em>n</em> + 1)(<em>m</em> + 1)</span> cells. Time
+is therefore proportional to the product of the sequence lengths.
+Traceback needs the full matrix, so its memory use has the same
+scaling.</p>
+<p>For one pair, this work can be small. Two sequences of 500 residues
+give about 250,000 cells. A database search aligns the query against
+every database sequence. For a 500-residue query and <span
+class="math inline">10<sup>9</sup></span> database residues, this is
+about <span
+class="math inline">500 × 10<sup>9</sup> = 5 × 10<sup>11</sup></span>
+cell updates. At an illustrative <span
+class="math inline">10<sup>8</sup></span> updates per second, one query
+takes <span class="math inline">5 × 10<sup>3</sup></span> seconds, or
+about 83 minutes. Optimised code may run faster, but the number of
+updates still grows with query length times database size.</p>
+<p>Memory can be reduced if only the score is needed. Two rows are
+enough because row <span class="math inline"><em>i</em></span> depends
+only on row <span class="math inline"><em>i</em> − 1</span>. Memory then
+scales with the shorter sequence, but traceback pointers are lost.
+Divide-and-conquer methods can recover an alignment in linear space with
+extra computation. Specialised hardware can also accelerate exact
+Smith-Waterman. Exact search can be practical for modest databases. For
+large databases and many queries, heuristics such as BLAST trade some
+sensitivity for speed.</p>
+<p>Rigorous pairwise-alignment algorithms require time proportional to
+the product of the two sequence lengths, although Pearson states that
+rigorous SSEARCH searches are routine because protein lengths have a
+limited range <span class="citation"
+data-cites="Pearson2013">(5)</span>. The original BLAST report says that
+the method “is an order of magnitude faster than existing sequence
+comparison tools of comparable sensitivity” <span class="citation"
+data-cites="Altschul1990">(12)</span>. For protein comparisons, the
+reported BLAST refinements substantially reduced execution time while
+increasing sensitivity to weak similarities, and gapped BLAST ran at
+approximately three times the speed of the original BLAST <span
+class="citation" data-cites="Altschul1997">(13)</span>.</p>
+<p>These results explain why exact search and heuristic search both
+remain useful. The best choice depends on sequence lengths, database
+size, and the acceptable sensitivity.</p>
+<div class="callout-box callout-key-concept" role="note" aria-label="Key Concept">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2139;&#xFE0F;</span><span>KEY CONCEPT</span></div>
+<div class="callout-body">
+<p>Exact-search work grows with query length times database size. Faster
+hardware accelerates each update but does not change that scaling.
+Heuristics such as BLAST reduce the work but may miss weak
+similarities.</p>
+</div>
+</div>
+</section>
+<section id="seeds-and-heuristics-how-blast-works" class="level2">
+<h2>4.6 Seeds and heuristics: how BLAST works</h2>
+<p>The Basic Local Alignment Search Tool (BLAST) avoids filling the full
+matrix for every database sequence. Its seed, extend and evaluate steps
+reduce the candidate regions needing costly alignment.</p>
+<p><strong>Seed.</strong> Protein BLAST builds a neighbourhood of short
+words that meet a score threshold against query words. A protein hit
+need not be exact. Nucleotide blastn uses exact word matches. A word hit
+starts the search but is not an alignment.</p>
+<p><strong>Extend.</strong> BLAST extends word hits without gaps while
+adding residue scores. Extension stops when the running score falls
+sufficiently below its best value. This produces a high-scoring segment
+pair (HSP); the original HSP is ungapped, while BLAST output today also
+calls reported gapped alignment blocks HSPs. Promising HSPs undergo
+gapped extension in a narrow region.</p>
+<p><strong>Evaluate.</strong> Every final alignment gets a score and a
+measure of significance, described below.</p>
+<p>BLAST directly approximates alignments optimizing the maximal segment
+pair score as a measure of local similarity, and its performance and
+alignment-significance analysis use mathematical results about the
+stochastic properties of MSP scores <span class="citation"
+data-cites="Altschul1990">(12)</span>. The maximal segment pair (MSP) is
+the best-scoring ungapped segment pair. Gapped BLAST combines a new
+trigger for extending word hits with a new heuristic for gapped
+alignment, and it ran about three times faster than the original BLAST
+<span class="citation" data-cites="Altschul1997">(13)</span>. In gapped
+protein BLAST, extension is triggered only when two word hits lie on the
+same diagonal within a short distance; other BLAST programs and tasks
+use different triggers. PSI-BLAST searches iteratively with a
+position-specific score matrix assembled from statistically significant
+BLAST alignments, and in many cases it is much more sensitive to weak
+but biologically relevant similarities <span class="citation"
+data-cites="Altschul1997">(13)</span>. Position-Specific Iterated BLAST
+(PSI-BLAST) builds a profile from significant first-round hits and
+searches again.</p>
+<p>You can run BLAST through the NCBI website or command line. The
+rewritten BLAST software introduced new command-line applications, split
+long queries into chunks that could greatly shorten run times, retrieved
+only relevant portions of long database sequences, and used a modular
+library able to access subject sequences from arbitrary data sources
+<span class="citation" data-cites="Camacho2009">(14)</span>. These
+applications are BLAST+.</p>
+<section id="from-score-to-significance" class="level3">
+<h3>From score to significance</h3>
+<p>A raw score depends on the scoring system, so it cannot be compared
+directly across searches that use different scoring systems. For an
+appropriate random model, Karlin and Altschul gave “precise numerical
+formulas for assessing the statistical significance of any region with
+high aggregate score”, and they also described what high-scoring
+segments are made of <span class="citation"
+data-cites="Karlin1990">(15)</span>. Let <span
+class="math inline"><em>S</em></span> be a raw score, <span
+class="math inline"><em>m</em></span> the query length and <span
+class="math inline"><em>n</em></span> the database length, all measured
+in residues (note the change of letters from Sections 4.3-4.4). Let
+<span class="math inline"><em>K</em></span> and <span
+class="math inline"><em>λ</em></span> be constants that depend on the
+scoring system and residue frequencies. Then</p>
+<p><span
+class="math display"><em>E</em> = <em>K</em> <em>m</em> <em>n</em> <em>e</em><sup>−<em>λ</em><em>S</em></sup>.</span></p>
+<p>BLAST adjusts <span class="math inline"><em>m</em></span> and <span
+class="math inline"><em>n</em></span> to “effective” lengths to correct
+for edge effects.</p>
+<p>The NCBI describes the quantities in words. The NCBI BLAST statistics
+tutorial explains that “in the limit of sufficiently large sequence
+lengths m and n, the statistics of HSP scores are characterized by two
+parameters, K and lambda”, and it calls the expected number of HSPs
+scoring at least S the E-value for S <span class="citation"
+data-cites="NCBIBlastStatistics">(16)</span>. In plain terms, <span
+class="math inline"><em>E</em></span> is the number of alignments with
+score at least <span class="math inline"><em>S</em></span> that you
+would expect to see by chance in a search of this size. A small <span
+class="math inline"><em>E</em></span> means a chance hit is
+unlikely.</p>
+<p>Normalise the raw score:</p>
+<p><span class="math display">$$S' = \frac{\lambda S - \ln K}{\ln 2},
+\qquad E = m\, n\, 2^{-S'}.$$</span></p>
+<p>The same tutorial explains that normalising a raw score with the
+statistical parameters K and lambda gives a bit score S’ with standard
+units, and that judging its significance then needs only the size of the
+search space <span class="citation"
+data-cites="NCBIBlastStatistics">(16)</span>. A bit score can be
+compared across scoring systems. For a fixed search space, each extra
+bit halves the E-value.</p>
+<p>NCBI keeps a page of frequently asked questions (FAQ) about BLAST.
+The NCBI BLAST FAQ defines an E-value as the number of hits expected by
+chance when searching a database of a particular size and says its
+calculation accounts for query length, with short alignments tending to
+have higher E-values <span class="citation"
+data-cites="NCBIBlastFAQ">(17)</span>. Pearson describes the E-value as
+the expected number of chance occurrences after many database
+comparisons and states that the same alignment score becomes less
+significant as the searched database grows <span class="citation"
+data-cites="Pearson2013">(5)</span>. Thus, the same hit is less
+significant in a larger database.</p>
+<div class="callout-box callout-worked-example" role="note" aria-label="Worked Example">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x270F;&#xFE0F;</span><span>WORKED EXAMPLE 4.2: AN E-VALUE AND THE EFFECT OF DATABASE SIZE</span></div>
+<div class="callout-body">
+<p>Take an illustrative bit score <span
+class="math inline"><em>S</em><sup>′</sup> = 40</span> for a query of
+<span class="math inline"><em>m</em> = 150</span> residues against a
+database of <span
+class="math inline"><em>n</em> = 2 × 10<sup>8</sup></span> residues.</p>
+<p>Step 1. The search space is <span
+class="math inline"><em>m</em><em>n</em> = 150 × 2 × 10<sup>8</sup> = 3 × 10<sup>10</sup></span>.</p>
+<p>Step 2. <span
+class="math inline">2<sup>−40</sup> = 1/1 099 511 627 776 ≈ 9.09 × 10<sup>−13</sup></span>.</p>
+<p>Step 3. <span
+class="math inline"><em>E</em> = 3 × 10<sup>10</sup> × 9.09 × 10<sup>−13</sup> ≈ 0.027</span>.</p>
+<p>Now make the database ten times larger, <span
+class="math inline"><em>n</em> = 2 × 10<sup>9</sup></span>. The search
+space becomes <span class="math inline">3 × 10<sup>11</sup></span>, ten
+times bigger, and the bit score is unchanged. So <span
+class="math inline"><em>E</em> ≈ 0.27</span>, ten times larger. The same
+score is now ten times less significant, because there are ten times
+more chances for a chance match.</p>
+</div>
+</div>
+<figure>
+<img src="figures/fig04_05_evalue.png" style="width:62.0%"
+alt="Figure 4.3. Expected number of chance hits, E = m\,n\,2^{-S&#39;}, against bit score for the query and database of Worked Example 4.2 (m = 150, n = 2 \times 10^8). The vertical axis is logarithmic; crosses mark bit scores of 30, 40 and 50." />
+<figcaption aria-hidden="true">Figure 4.3. Expected number of chance
+hits, <span
+class="math inline"><em>E</em> = <em>m</em> <em>n</em> 2<sup>−<em>S</em><sup>′</sup></sup></span>,
+against bit score for the query and database of Worked Example 4.2
+(<span class="math inline"><em>m</em></span> = 150, <span
+class="math inline"><em>n</em> = 2 × 10<sup>8</sup></span>). The
+vertical axis is logarithmic; crosses mark bit scores of 30, 40 and
+50.</figcaption>
+</figure>
+<p><strong>Table 4.3. Columns of a BLAST hit table</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it tells you</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percent identity</td>
+<td>Share of aligned positions that match</td>
+<td>High value over a very short alignment</td>
+</tr>
+<tr>
+<td>Alignment length</td>
+<td>Number of aligned columns</td>
+<td>Short alignments, even near-identical ones, have little room to
+build score</td>
+</tr>
+<tr>
+<td>Query coverage</td>
+<td>Share of the query that is aligned</td>
+<td>A good hit that covers only a small part</td>
+</tr>
+<tr>
+<td>Bit score, E-value</td>
+<td>Strength and chance expectation</td>
+<td>E depends on database size</td>
+</tr>
+</tbody>
+</table>
+<div class="callout-box callout-key-concept" role="note" aria-label="Key Concept">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2139;&#xFE0F;</span><span>KEY CONCEPT</span></div>
+<div class="callout-body">
+<p>BLAST seeds, extends and evaluates candidate matches. The bit score
+is comparable across scoring systems. The E-value also depends on the
+size of the search space.</p>
+</div>
+</div>
+<div class="callout-box callout-clinical-pearl" role="note" aria-label="Clinical Pearl">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2695;&#xFE0F;</span><span>PRACTICE PEARL</span></div>
+<div class="callout-body">
+<p>Always record the program, database name and version, and search
+date. This record helps you explain why E-values differ when a database
+grows.</p>
+</div>
+</div>
+<div class="callout-box callout-try-it" role="note" aria-label="Try It Yourself">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x270D;&#xFE0F;</span><span>TRY IT YOURSELF 4.3: BLAST A SHORT HBB FRAGMENT</span></div>
+<div class="callout-body">
+<p>Use the first 60 nucleotides of the coding sequence of NM_000518.5,
+the <em>HBB</em> transcript, and save them as <code>hbb_frag.fa</code>.
+Run blastn on the NCBI BLAST web page. Record the program, task,
+database and date, then the identity, query coverage and E-value of the
+top three hits. For each, say whether it covers the whole fragment and
+whether it is <em>HBB</em> from another species or a different gene.</p>
+<p>The cached FASTA bundle is a small file supplied with the course
+notebook that holds <em>HBB</em> and several vertebrate orthologs. An
+ortholog is the same gene in different species, descended from one
+ancestral gene. Build and search a local database:</p>
+<pre class="text"><code>makeblastdb -in hbb_bundle.fa -dbtype nucl -out hbb_db
+blastn -task blastn -query hbb_frag.fa -db hbb_db -outfmt 6</code></pre>
+<p>The default blastn task (megablast) uses long words and suits
+near-identical sequences; <code>-task blastn</code> uses shorter words
+and is better for related species. Compare the E-values with the web
+search. Then open the NCBI Reference Sequence (RefSeq) record of the top
+human hit. Record its accession prefix (for a nucleotide search this may
+be NM_, NG_, NC_ or XM_; Section 4.7 explains NM_) and the record status
+shown on the page.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="reading-an-alignment-and-a-hit-list-without-overclaiming"
+class="level2">
+<h2>4.7 Reading an alignment and a hit list without overclaiming</h2>
+<p>A search returns a list of hits, each with a score and an E-value.
+Running the search is only the first step. The main task is deciding
+what the results support and what they do not support.</p>
+<section id="homology-and-the-e-value" class="level3">
+<h3>Homology and the E-value</h3>
+<p>Two sequences are homologous when they share a common ancestor.
+Homology is a yes-or-no statement about history. Similarity is a number
+we measure. A high similarity score is evidence for homology, and the
+E-value tells us how often a score this high would arise by chance in a
+search of this size. Pearson states that protein-protein alignments with
+expectation values below 0.001 can reliably support homology inference,
+while DNA-DNA searches are less sensitive and require more stringent
+thresholds, and recommends translated-DNA-protein alignments such as
+BLASTX and FASTX to improve sensitivity <span class="citation"
+data-cites="Pearson2013">(5)</span>. For this reason, a DNA hit with an
+E-value that would be convincing for a protein deserves more
+caution.</p>
+</section>
+<section id="homology-is-not-function" class="level3">
+<h3>Homology is not function</h3>
+<p>Suppose a hit is truly homologous. The next question is whether the
+two sequences do the same job. Homologous sequences frequently have
+similar functions, but Pearson says the relationship between homology
+and function is less predictable and that inferring functional
+similarity from homology is difficult because the relationship among
+homology, structure, and function is complex <span class="citation"
+data-cites="Pearson2013">(5)</span>. A hit is a lead to check, not a
+finding.</p>
+<div class="callout-box callout-warning" role="alert" aria-label="Warning">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x26A0;&#xFE0F;</span><span>WARNING</span></div>
+<div class="callout-body">
+<p>Do not infer disease or function from a hit alone. A significant
+E-value supports a claim about shared ancestry. It does not tell you
+what a sequence does, and it does not tell you whether a variant causes
+disease.</p>
+</div>
+</div>
+</section>
+<section id="coverage-and-identity" class="level3">
+<h3>Coverage and identity</h3>
+<p>Query coverage is the share of the query inside the aligned region.
+Percent identity is the share of aligned columns that match exactly.
+Read both with the E-value. High identity with low coverage may indicate
+only a short shared domain rather than whole-sequence similarity. High
+coverage with low identity may indicate a distant relative. No single
+measure answers the question. Interpret all three for the biological
+question and the region that actually aligned.</p>
+</section>
+<section id="records-you-will-meet" class="level3">
+<h3>Records you will meet</h3>
+<p>Hits point to database records, and records differ in how they were
+made. NCBI’s RefSeq project maintains and curates a public database of
+annotated genomic, transcript, and protein records <span
+class="citation" data-cites="OLeary2016">(18)</span>. In RefSeq, NM_
+denotes protein-coding mRNA transcripts and NP_ denotes proteins
+annotated on NM_ transcripts or certain genomic molecules <span
+class="citation" data-cites="OLeary2016">(18)</span>. A prefix tells you
+the type of record. It does not by itself tell you how closely curators
+have reviewed it, so check the record’s own status before you rely on
+it.</p>
+<p>Landrum and colleagues describe ClinVar as “a freely available,
+public archive of human genetic variants and interpretations of their
+significance to disease” <span class="citation"
+data-cites="Landrum2018">(19)</span>. Each ClinVar record receives a
+review status indicating the level of review supporting the
+interpretation <span class="citation"
+data-cites="Landrum2018">(19)</span>. Always read the review status next
+to the interpretation.</p>
+<p>A match to a database record, or a variant record in an archive, is
+not a diagnosis. Placing a variant on a sequence is a technical step.
+Deciding what it means for a person needs the evidence framework of
+Chapter 14.</p>
+<div class="callout-box callout-clinical-pearl" role="note" aria-label="Clinical Pearl">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x2695;&#xFE0F;</span><span>PRACTICE PEARL</span></div>
+<div class="callout-body">
+<p>Before you write “this sequence is related to X”, write down three
+things: the E-value, the coverage and the identity. If you cannot state
+all three, you are not ready to make the claim.</p>
+</div>
+</div>
+<div class="callout-box callout-try-it" role="note" aria-label="Try It Yourself">
+<div class="callout-header"><span class="callout-icon" aria-hidden="true">&#x270D;&#xFE0F;</span><span>TRY IT YOURSELF 4.4: WHICH HITS SUPPORT HOMOLOGY?</span></div>
+<div class="callout-body">
+<p>The table below was invented for practice. It shows four protein hits
+for one protein query. It does not come from a real search.</p>
+<p><strong>Table 4.4. Illustrative hit list (invented for
+practice)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hit</th>
+<th>Identity (%)</th>
+<th>Query coverage (%)</th>
+<th>E-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: protein, “globin-like”</td>
+<td>38</td>
+<td>92</td>
+<td>1e-30</td>
+</tr>
+<tr>
+<td>B: protein, “hypothetical”</td>
+<td>85</td>
+<td>12</td>
+<td>2e-04</td>
+</tr>
+<tr>
+<td>C: protein, “hemoglobin subunit beta”</td>
+<td>99</td>
+<td>100</td>
+<td>3e-60</td>
+</tr>
+<tr>
+<td>D: protein, “unrelated enzyme”</td>
+<td>31</td>
+<td>40</td>
+<td>4.5</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Which hits support a claim of homology with the query? Give your
+reason for each, using E-value, coverage and identity.</li>
+<li>Which hit supports homology only for a short region? Why?</li>
+<li>For hit A, what extra evidence would you need before claiming the
+query has the same function?</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="key-terms" class="level2">
+<h2>Key terms</h2>
+<ul>
+<li><strong>Affine gap penalty</strong>: a gap score with a larger cost
+to open a gap than to extend it, so one long gap costs less per position
+than many short ones.</li>
+<li><strong>Alignment</strong>: two sequences written one above the
+other, with gap symbols inserted so that related positions fall in the
+same column.</li>
+<li><strong>Bit score</strong>: a raw alignment score normalised with
+the statistical parameters K and lambda, so that scores from different
+scoring systems can be compared.</li>
+<li><strong>BLAST (Basic Local Alignment Search Tool)</strong>: a
+heuristic search program that finds seeds, extends them and reports each
+hit with a score and an E-value.</li>
+<li><strong>BLOSUM (BLOcks SUbstitution Matrix)</strong>: a family of
+substitution matrices built from blocks of aligned segments from related
+proteins.</li>
+<li><strong>Co-optimal alignment</strong>: one of several different
+alignments that share the same best score.</li>
+<li><strong>Dynamic programming</strong>: a method that solves small
+subproblems first, stores their answers and builds larger answers from
+them.</li>
+<li><strong>E-value</strong>: the number of alignments with a score at
+least as high that you would expect by chance in a search of this
+size.</li>
+<li><strong>Global alignment</strong>: an alignment that covers both
+sequences from their first residue to their last.</li>
+<li><strong>Gap penalty</strong>: a negative score charged for an
+insertion in one sequence or a deletion in the other.</li>
+<li><strong>High-scoring segment pair (HSP)</strong>: originally an
+ungapped high-scoring pair; BLAST output also uses HSP for a reported
+gapped alignment block.</li>
+<li><strong>Homology</strong>: shared descent from a common ancestor; a
+yes-or-no property of history that we infer from significant
+similarity.</li>
+<li><strong>Local alignment</strong>: the best-scoring alignment of a
+region of each sequence, with the residues outside that region left
+unaligned.</li>
+<li><strong>PAM (point accepted mutation)</strong>: a family of
+substitution matrices based on the Dayhoff model of evolutionary
+rates.</li>
+<li><strong>Query coverage</strong>: the share of the query sequence
+that lies inside the aligned region.</li>
+<li><strong>Semi-global alignment</strong>: an alignment that uses one
+sequence in full while the other may overhang at both ends without
+cost.</li>
+<li><strong>Substitution matrix</strong>: a table that gives a score for
+every pair of residues.</li>
+<li><strong>Traceback</strong>: the step that follows the choices
+recorded in the filled matrix from the chosen end cell back to the
+algorithm’s stopping point to recover the alignment.</li>
+</ul>
+</section>
+<section id="chapter-summary" class="level2">
+<h2>Chapter summary</h2>
+<ul>
+<li><strong>4.1</strong> An alignment is the best answer to a question
+under chosen scoring assumptions. Similarity is a measurement, and
+homology is a conclusion about ancestry that significant similarity can
+support but never prove.</li>
+<li><strong>4.2</strong> Substitution matrices score each pair of
+residues, and gap penalties can be linear or affine. End-gap charges are
+a separate choice that should fit the question.</li>
+<li><strong>4.3</strong> The Needleman-Wunsch recurrence fills each cell
+from the diagonal, above and left neighbours. The corner cell holds the
+best global score, and traceback gives the alignment, with ties
+producing co-optimal alignments.</li>
+<li><strong>4.4</strong> Smith-Waterman adds a zero to the recurrence
+for local alignment. Semi-global alignment fits a short sequence into a
+long one, and both come from small changes to a global
+implementation.</li>
+<li><strong>4.5</strong> Dynamic programming takes time proportional to
+the product of the sequence lengths, and an exact database search takes
+time proportional to the query length times the total database length.
+Memory can be reduced when only the score is needed.</li>
+<li><strong>4.6</strong> BLAST seeds with short words, extends hits into
+high-scoring segment pairs and evaluates them. The E-value equals <span
+class="math inline"><em>m</em><em>n</em>2<sup>−<em>S</em><sup>′</sup></sup></span>,
+so the same bit score is less significant in a larger database.</li>
+<li><strong>4.7</strong> A hit list needs the E-value, coverage and
+identity read together. Homology does not guarantee the same function,
+and a database hit is not a diagnosis.</li>
+</ul>
+</section>
+<section id="practice-problems" class="level2">
+<h2>Practice problems</h2>
+<ol type="1">
+<li><p>Fill the Needleman-Wunsch matrix for <span
+class="math inline"><em>x</em></span> = GATTA (rows) and <span
+class="math inline"><em>y</em></span> = GTTA (columns). Use match +1,
+mismatch -1 and gap -1, with <span
+class="math inline"><em>F</em>(<em>i</em>, 0) = −<em>i</em></span> and
+<span
+class="math inline"><em>F</em>(0, <em>j</em>) = −<em>j</em></span>. Give
+the optimal score and write down all co-optimal alignments.</p></li>
+<li><p>(Learning objective 4) Modify the <code>nw()</code> function of
+Section 4.3 into a semi-global version that fits a short fragment <span
+class="math inline"><em>x</em></span> into a longer sequence <span
+class="math inline"><em>y</em></span>. State which lines change. Then
+justify the change for the question “where does a 20-base primer bind in
+a 2 kb sequence?”</p></li>
+<li><p>(Learning objective 4) Explain how to extend the recurrence of
+Section 4.3 to affine gaps with three matrices, <span
+class="math inline"><em>M</em></span>, <span
+class="math inline"><em>X</em></span> and <span
+class="math inline"><em>Y</em></span>. Write the three recurrences,
+using gap-open score <span class="math inline"><em>o</em></span> and
+gap-extend score <span class="math inline"><em>e</em></span> in the form
+of Table 4.1.</p></li>
+<li><p>Two hits for the same query (<span
+class="math inline"><em>m</em> = 300</span> residues) in the same
+database (<span
+class="math inline"><em>n</em> = 5 × 10<sup>8</sup></span> residues)
+have bit scores of 45 and 52. Compute both E-values with <span
+class="math inline"><em>E</em> = <em>m</em> <em>n</em> 2<sup>−<em>S</em><sup>′</sup></sup></span>.
+Which hit is stronger, and by what factor?</p></li>
+<li><p><strong>Assessed core.</strong> The cached FASTA bundle is a
+small file supplied with the course notebook that holds <em>HBB</em> and
+several vertebrate orthologs. Use these sequences (wrapped at 60
+characters):</p>
+<pre class="text"><code>&gt;HBB_c1_c120  NM_000518.5, coding positions c.1-c.120
+ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAAC
+GTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAG
+&gt;fragment  40 nt
+GTGGATGAAGTTGGTGGTAAGGCCCTGGGCAGGCTGCTGG</code></pre>
+<p>Use match +1, mismatch -1 and linear gap -2. Count positions from 1
+in the c. coordinates of the region. The question is: where does the
+fragment lie, and how many mismatches does the best placement have? (a)
+Choose global, local or semi-global alignment and say why. (b) Adapt
+<code>nw()</code> or configure <code>PairwiseAligner</code>, stating
+every scoring parameter. If you use <code>PairwiseAligner</code>,
+setting <code>aligner.end_gap_score = 0</code> makes end gaps free on
+BOTH sequences, so check that the whole fragment is aligned. (c) Report
+the start and end positions, score and mismatches. (d) In 150-200 words,
+defend your choice and state one thing the alignment cannot tell you.
+Optional extension for Learning Objective 3: retrieve NM_000518.5 from
+RefSeq yourself and confirm the region.</p></li>
+</ol>
+</section>
+<section id="review-questions" class="level2">
+<h2>Review questions</h2>
+<ol type="1">
+<li>(Learning objective 1) Name three choices in a scoring scheme that
+can change the best alignment of two sequences, and say how each one
+acts.</li>
+<li>(Learning objective 2) In Smith-Waterman local alignment, where does
+the traceback start and where does it stop?
+<ul>
+<li><ol type="a">
+<li>At the bottom-right cell, and it stops at the top-left cell.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>At the highest cell, and it stops at a cell with score 0.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>At the top-left cell, and it stops at the highest cell.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>At the last cell of the first row, and it stops at the last
+column.</li>
+</ol></li>
+</ul></li>
+<li>(Learning objective 3) You have a 60-base DNA fragment and want to
+find matching database records with BLAST. Describe what you would run
+and which three numbers you would record from each top hit.</li>
+<li>(Learning objective 4) Which change turns a global alignment
+implementation into a semi-global one that fits a short sequence <span
+class="math inline"><em>x</em></span> (rows) into a long sequence <span
+class="math inline"><em>y</em></span> (columns)?
+<ul>
+<li><ol type="a">
+<li>Set row 0 to zero and take the best cell in the last row.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Add a zero to the maximum in every cell and take the highest cell
+anywhere.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Set column 0 to zero and take the best cell in the last row.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Use affine gap scores and take the corner cell.</li>
+</ol></li>
+</ul></li>
+<li>(Learning objective 5) A protein search gives a hit with E-value
+3e-25, query coverage 90% and identity 35%. Which conclusion does this
+best support?
+<ul>
+<li><ol type="a">
+<li>The two proteins probably share a common ancestor.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>The query protein has the same function as the hit.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>The query protein has the same role in disease.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>The alignment is too weak to say anything.</li>
+</ol></li>
+</ul></li>
+<li>Explain the difference between similarity and homology. Why can a
+low score not prove that two sequences are unrelated?</li>
+<li>A BLAST search returns a significant hit to an <em>HBB</em> RefSeq
+record, and a ClinVar record describes a variant at that site. Why do
+these records not show what the sequence does or whether the variant
+causes disease?</li>
+<li>Explain the seed, extend and evaluate steps of BLAST, and give one
+reason why BLAST can miss a real but weak similarity that Smith-Waterman
+would find.</li>
+</ol>
+</section>
+<section id="case-study" class="level2">
+<h2>Case study</h2>
+<section id="case-study-locating-hbe-and-ivs1-5-on-the-hbb-reference"
+class="level3">
+<h3>Case study: locating HbE and IVS1-5 on the <em>HBB</em>
+reference</h3>
+<p>Nethmi’s next job is to find where two well-known variants sit on the
+beta-globin reference. She uses only public ClinVar records. She does
+not use patient data of any kind.</p>
+<p>The name c.92+5 needs care. In HGVS (Human Genome Variation Society)
+“c.” numbering, positions count along the coding sequence of the
+transcript. A “+” after a number means that many bases into the intron
+that follows that coding position. So c.92+5 is five bases into the
+intron after coding position 92. An intron is cut out when the
+transcript is processed. It is therefore not part of the mRNA coding
+sequence, and you will not find c.92+5 by counting along the mRNA
+record. You find it in the genomic sequence; genomic positions below use
+GRCh38, the current human reference genome build.</p>
+<p>She starts with HbE. ClinVar names HbE as NM_000518.5(HBB):c.79G&gt;A
+(p.Glu27Lys), gives aliases E26K, CD 26 GAG&gt;AAG [Glu&gt;Lys], and Hb
+E, locates it at chr11:5226943 on GRCh38, and classifies it as
+Pathogenic <span class="citation" data-cites="ClinVarHbE">(20)</span>.
+She notices two numbers for the same codon, 26 and 27. The older name
+“codon 26” is a legacy name. It counts codons of the mature beta-globin
+chain, whose first amino acid (methionine) is removed after the protein
+is made. HGVS naming counts the start codon as codon 1, which gives
+p.Glu27Lys. The records list both because both appear in older and newer
+papers.</p>
+<p>Next she opens the IVS1-5 record. ClinVar names IVS1-5 G&gt;C as
+NM_000518.5(HBB):c.92+5G&gt;C, locates it at chr11:5226925 on GRCh38,
+and classifies it as Pathogenic <span class="citation"
+data-cites="ClinVarIVS15">(21)</span>. As an optional extra she opens
+IVS1-1. ClinVar names IVS1-1 G&gt;A as NM_000518.5(HBB):c.92+1G&gt;A,
+locates it at chr11:5226929 on GRCh38, and classifies it as Pathogenic
+<span class="citation" data-cites="ClinVarIVS11">(22)</span>.</p>
+<figure>
+<img src="figures/fig04_04_hbb_gene.png" style="width:85.0%"
+alt="Figure 4.4. The HBB gene drawn 5’ to 3’ along its transcript, with its three exons as hatched boxes and markers for HbE (c.79G&gt;A, chr11:5226943) and IVS1-5 (c.92+5G&gt;C, chr11:5226925). Positions run from the transcript start; the gene lies on the minus strand of chromosome 11. Exons from RefSeq NC_000011.10; variant positions from ClinVar." />
+<figcaption aria-hidden="true">Figure 4.4. The <em>HBB</em> gene drawn
+5’ to 3’ along its transcript, with its three exons as hatched boxes and
+markers for HbE (c.79G&gt;A, chr11:5226943) and IVS1-5 (c.92+5G&gt;C,
+chr11:5226925). Positions run from the transcript start; the gene lies
+on the minus strand of chromosome 11. Exons from RefSeq NC_000011.10;
+variant positions from ClinVar.</figcaption>
+</figure>
+<p>Now she builds a variant sequence. She takes a short stretch of the
+reference around the HbE site and changes one base, G to A, at the
+position named by c.79. She keeps both sequences the same length. She
+aligns the reference and the variant with her global alignment code from
+Section 4.3, using the illustrative scores match +1, mismatch -1 and gap
+-2.</p>
+<p>For this window under the stated scores, the result is a clean
+alignment with no gaps and one mismatch column. A substitution replaces
+one letter with another without changing length. Replacing the mismatch
+with two gap columns would cost -4 instead of -1, so the best path stays
+on the main diagonal. Nethmi records where the difference lies and what
+changed, not what it means for a person.</p>
+<figure>
+<img src="figures/fig04_06_hbe_alignment.png"
+style="width:70.0%"
+alt="Figure 4.5. The HBB reference from c.70 to c.90 (NM_000518.5) aligned with the same stretch carrying HbE (c.79G&gt;A). Vertical bars mark the 20 matching columns and a single dot marks the one substitution; there are no gaps." />
+<figcaption aria-hidden="true">Figure 4.5. The <em>HBB</em> reference
+from c.70 to c.90 (NM_000518.5) aligned with the same stretch carrying
+HbE (c.79G&gt;A). Vertical bars mark the 20 matching columns and a
+single dot marks the one substitution; there are no gaps.</figcaption>
+</figure>
+<p><strong>Discussion questions</strong></p>
+<ol type="1">
+<li>Open the ClinVar records for HbE and IVS1-5. Record each record’s
+accession, review status and date last evaluated. Why should you read
+the review status before you quote a classification?</li>
+<li>Suppose a variant deleted one base instead. How would the alignment
+differ, and which scoring choice would then change the result most?</li>
+<li>The case gives GRCh38 positions chr11:5226943 for c.79 and
+chr11:5226925 for c.92+5. What is the coordinate difference, in steps,
+between them on the chromosome, and along the c. numbering from c.79 to
+c.92+5? Why does the chromosome position go DOWN while the c. position
+goes UP?</li>
+<li>The same codon is called both “codon 26” and p.Glu27Lys. What
+problems could this cause when two databases are compared, and how would
+you guard against them in code?</li>
+</ol>
+</section>
+</section>
+<section id="further-reading" class="level2">
+<h2>Further reading</h2>
+<ul>
+<li>Durbin R, Eddy SR, Krogh A, Mitchison G. <em>Biological Sequence
+Analysis: Probabilistic Models of Proteins and Nucleic Acids</em>.
+Cambridge University Press; 1998 (chapters 2-3). These chapters treat
+pairwise alignment, gap models and significance in more depth and give a
+probabilistic view of the scores.</li>
+<li>Pearson WR. An introduction to sequence similarity (“homology”)
+searching. <em>Current Protocols in Bioinformatics</em>. 2013. A
+readable review of how to judge whether a search result supports
+homology.</li>
+<li>The NCBI BLAST help pages. They explain the web form, the hit table
+and the statistics in the tool’s own terms.</li>
+<li>The Biopython Tutorial chapter on pairwise alignment. It shows how
+to set scores, modes and gap penalties in <code>PairwiseAligner</code>,
+which you need for the practice problems.</li>
+</ul>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-Premawardhana2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div
+class="csl-right-inline"><span class="nocase">Premawardhana AP,
+Mudiyanse R, De Silva ST, et al.</span> A nationwide survey of
+hospital-based thalassemia patients and standards of care and a
+preliminary assessment of the national prevention program in <span>Sri
+Lanka</span>. PLOS ONE. 2019. doi:<a
+href="https://doi.org/10.1371/journal.pone.0220852">10.1371/journal.pone.0220852</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/31419232">31419232</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6697367">PMC6697367</a>.</div>
+</div>
+<div id="ref-Fisher2003" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div
+class="csl-right-inline"><span class="nocase">Fisher CA, Premawardhena
+A, de Silva S, et al.</span> The molecular basis for the thalassaemias
+in <span>Sri Lanka</span>. British Journal of Haematology. 2003. doi:<a
+href="https://doi.org/10.1046/j.1365-2141.2003.04346.x">10.1046/j.1365-2141.2003.04346.x</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/12752111">12752111</a>.</div>
+</div>
+<div id="ref-deSilva2000" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div
+class="csl-right-inline"><span class="nocase">de Silva S, Fisher CA,
+Premawardhena A, Lamabadusuriya SP, Peto TEA, Perera G, et al.</span>
+Thalassaemia in <span>Sri Lanka</span>: Implications for the future
+health burden of <span>Asian</span> populations. The Lancet.
+2000;355(9206):786–91. doi:<a
+href="https://doi.org/10.1016/s0140-6736(99)08246-x">10.1016/s0140-6736(99)08246-x</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/10711926">10711926</a>.</div>
+</div>
+<div id="ref-Henikoff1992" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div
+class="csl-right-inline">Henikoff S, Henikoff JG. Amino acid
+substitution matrices from protein blocks. Proceedings of the National
+Academy of Sciences of the United States of America.
+1992;89(22):10915–9. doi:<a
+href="https://doi.org/10.1073/pnas.89.22.10915">10.1073/pnas.89.22.10915</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/1438297">1438297</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC50453">PMC50453</a>.</div>
+</div>
+<div id="ref-Pearson2013" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div
+class="csl-right-inline">Pearson WR. An introduction to sequence
+similarity (<span><span>“homology”</span></span>) searching. Current
+Protocols in Bioinformatics. 2013;Chapter 3:3.1.1–8. doi:<a
+href="https://doi.org/10.1002/0471250953.bi0301s42">10.1002/0471250953.bi0301s42</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/23749753">23749753</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3820096">PMC3820096</a>.</div>
+</div>
+<div id="ref-Gotoh1982" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div
+class="csl-right-inline">Gotoh O. An improved algorithm for matching
+biological sequences. Journal of Molecular Biology. 1982;162(3):705–8.
+doi:<a
+href="https://doi.org/10.1016/0022-2836(82)90398-9">10.1016/0022-2836(82)90398-9</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/7166760">7166760</a>.</div>
+</div>
+<div id="ref-BiopythonPairwise2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div
+class="csl-right-inline">Biopython contributors. Pairwise sequence
+alignment (<span>Biopython</span> 1.88 documentation,
+<span>Tutorial</span>) [Internet]. 2025 [cited 2026 Nov 27]. Available
+from: <a
+href="https://biopython.org/docs/latest/Tutorial/chapter_pairwise.html">https://biopython.org/docs/latest/Tutorial/chapter_pairwise.html</a></div>
+</div>
+<div id="ref-Needleman1970" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div
+class="csl-right-inline">Needleman SB, Wunsch CD. A general method
+applicable to the search for similarities in the amino acid sequence of
+two proteins. Journal of Molecular Biology. 1970;48(3):443–53. doi:<a
+href="https://doi.org/10.1016/0022-2836(70)90057-4">10.1016/0022-2836(70)90057-4</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/5420325">5420325</a>.</div>
+</div>
+<div id="ref-Smith1981" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div
+class="csl-right-inline">Smith TF, Waterman MS. Identification of common
+molecular subsequences. Journal of Molecular Biology. 1981;147(1):195–7.
+doi:<a
+href="https://doi.org/10.1016/0022-2836(81)90087-5">10.1016/0022-2836(81)90087-5</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/7265238">7265238</a>.</div>
+</div>
+<div id="ref-Cock2009" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div
+class="csl-right-inline">Cock PJA, Antao T, Chang JT, Chapman BA, Cox
+CJ, Dalke A, et al. Biopython: Freely available <span>Python</span>
+tools for computational molecular biology and bioinformatics.
+Bioinformatics. 2009;25(11):1422–3. doi:<a
+href="https://doi.org/10.1093/bioinformatics/btp163">10.1093/bioinformatics/btp163</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/19304878">19304878</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2682512">PMC2682512</a>.</div>
+</div>
+<div id="ref-Madeira2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div
+class="csl-right-inline">Madeira F, Madhusoodanan N, Lee J, Eusebi A,
+Niewielska A, Tivey ARN, et al. The <span>EMBL-EBI</span> job dispatcher
+sequence analysis tools framework in 2024. Nucleic Acids Research.
+2024;52(W1):W521–5. doi:<a
+href="https://doi.org/10.1093/nar/gkae241">10.1093/nar/gkae241</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/38597606">38597606</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11223882">PMC11223882</a>.</div>
+</div>
+<div id="ref-Altschul1990" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div
+class="csl-right-inline">Altschul SF, Gish W, Miller W, Myers EW, Lipman
+DJ. Basic local alignment search tool. Journal of Molecular Biology.
+1990;215(3):403–10. doi:<a
+href="https://doi.org/10.1016/S0022-2836(05)80360-2">10.1016/S0022-2836(05)80360-2</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/2231712">2231712</a>.</div>
+</div>
+<div id="ref-Altschul1997" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div
+class="csl-right-inline">Altschul SF, Madden TL, Schäffer AA, Zhang J,
+Zhang Z, Miller W, et al. Gapped <span>BLAST</span> and
+<span>PSI-BLAST</span>: A new generation of protein database search
+programs. Nucleic Acids Research. 1997;25(17):3389–402. doi:<a
+href="https://doi.org/10.1093/nar/25.17.3389">10.1093/nar/25.17.3389</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/9254694">9254694</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC146917">PMC146917</a>.</div>
+</div>
+<div id="ref-Camacho2009" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div
+class="csl-right-inline">Camacho C, Coulouris G, Avagyan V, Ma N,
+Papadopoulos J, Bealer K, et al. <span>BLAST+</span>: Architecture and
+applications. BMC Bioinformatics. 2009;10:421. doi:<a
+href="https://doi.org/10.1186/1471-2105-10-421">10.1186/1471-2105-10-421</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/20003500">20003500</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2803857">PMC2803857</a>.</div>
+</div>
+<div id="ref-Karlin1990" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div
+class="csl-right-inline">Karlin S, Altschul SF. Methods for assessing
+the statistical significance of molecular sequence features by using
+general scoring schemes. Proceedings of the National Academy of Sciences
+of the United States of America. 1990;87(6):2264–8. doi:<a
+href="https://doi.org/10.1073/pnas.87.6.2264">10.1073/pnas.87.6.2264</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/2315319">2315319</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC53667">PMC53667</a>.</div>
+</div>
+<div id="ref-NCBIBlastStatistics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div
+class="csl-right-inline">National Center for Biotechnology Information.
+The statistics of sequence similarity scores [Internet]. [cited 2026 Nov
+27]. Available from: <a
+href="https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html">https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html</a></div>
+</div>
+<div id="ref-NCBIBlastFAQ" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div
+class="csl-right-inline">National Center for Biotechnology Information.
+Frequently asked questions (<span>BLAST</span> help documentation)
+[Internet]. [cited 2026 Nov 27]. Available from: <a
+href="https://blast.ncbi.nlm.nih.gov/doc/blast-help/FAQ.html">https://blast.ncbi.nlm.nih.gov/doc/blast-help/FAQ.html</a></div>
+</div>
+<div id="ref-OLeary2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div
+class="csl-right-inline"><span class="nocase">O’Leary NA, Wright MW,
+Brister JR, et al.</span> Reference sequence (<span>RefSeq</span>)
+database at <span>NCBI</span>: Current status, taxonomic expansion, and
+functional annotation. Nucleic Acids Research. 2016;44(D1):D733–45.
+doi:<a
+href="https://doi.org/10.1093/nar/gkv1189">10.1093/nar/gkv1189</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/26553804">26553804</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4702849">PMC4702849</a>.</div>
+</div>
+<div id="ref-Landrum2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div
+class="csl-right-inline"><span class="nocase">Landrum MJ, Lee JM, Benson
+M, et al.</span> <span>ClinVar</span>: Improving access to variant
+interpretations and supporting evidence. Nucleic Acids Research.
+2018;46(D1):D1062–7. doi:<a
+href="https://doi.org/10.1093/nar/gkx1153">10.1093/nar/gkx1153</a>
+PubMed PMID: <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/29165669">29165669</a>; PubMed
+Central PMCID: <a
+href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5753237">PMC5753237</a>.</div>
+</div>
+<div id="ref-ClinVarHbE" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div
+class="csl-right-inline">National Center for Biotechnology Information.
+<span>ClinVar</span> record VCV000015161: <span
+class="nocase">NM_000518.5(HBB):c.79G&gt;A</span> (p.Glu27Lys),
+rs33950507 [Internet]. ClinVar database; [cited 2026 Nov 27]. Available
+from: <a
+href="https://www.ncbi.nlm.nih.gov/clinvar/variation/15161/">https://www.ncbi.nlm.nih.gov/clinvar/variation/15161/</a></div>
+</div>
+<div id="ref-ClinVarIVS15" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div
+class="csl-right-inline">National Center for Biotechnology Information.
+<span>ClinVar</span> record VCV000015447: <span
+class="nocase">NM_000518.5(HBB):c.92+5G&gt;C</span>, rs33915217
+[Internet]. ClinVar database; [cited 2026 Nov 27]. Available from: <a
+href="https://www.ncbi.nlm.nih.gov/clinvar/variation/15447/">https://www.ncbi.nlm.nih.gov/clinvar/variation/15447/</a></div>
+</div>
+<div id="ref-ClinVarIVS11" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div
+class="csl-right-inline">National Center for Biotechnology Information.
+<span>ClinVar</span> record VCV000015436: <span
+class="nocase">NM_000518.5(HBB):c.92+1G&gt;A</span>, rs33971440
+[Internet]. ClinVar database; [cited 2026 Nov 27]. Available from: <a
+href="https://www.ncbi.nlm.nih.gov/clinvar/variation/15436/">https://www.ncbi.nlm.nih.gov/clinvar/variation/15436/</a></div>
+</div>
+</div>
+</section>
+</section>
+</div><nav class="pager"><a href="./">‹ Back to the chapter steps</a><a href="practice-quiz.html">Next: practice quiz ›</a></nav>
+</main>
+<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
+<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../../about.html">About and how to cite</a></div></footer>
+</body>
+</html>

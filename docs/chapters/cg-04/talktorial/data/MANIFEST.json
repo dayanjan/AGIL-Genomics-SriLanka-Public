@@ -1,0 +1,102 @@
+{
+  "retrieved": "2026-11-27",
+  "sources": [
+    {
+      "organism": "Homo sapiens",
+      "db": "protein",
+      "accession": "NP_000509.1",
+      "title": "hemoglobin subunit beta [Homo sapiens]",
+      "length": 147
+    },
+    {
+      "organism": "Pan troglodytes",
+      "db": "protein",
+      "accession": "XP_508242.1",
+      "title": "hemoglobin subunit beta [Pan troglodytes]",
+      "length": 147
+    },
+    {
+      "organism": "Mus musculus",
+      "db": "protein",
+      "accession": "NP_001265090.1",
+      "title": "hemoglobin subunit beta-1 [Mus musculus]",
+      "length": 147
+    },
+    {
+      "organism": "Bos taurus",
+      "db": "protein",
+      "accession": "NP_776342.1",
+      "title": "hemoglobin subunit beta [Bos taurus]",
+      "length": 145
+    },
+    {
+      "organism": "Gallus gallus",
+      "db": "protein",
+      "accession": "NP_990820.1",
+      "title": "hemoglobin subunit beta [Gallus gallus]",
+      "length": 147
+    },
+    {
+      "organism": "Danio rerio",
+      "db": "protein",
+      "accession": "NP_571095.1",
+      "title": "hemoglobin subunit beta-1 [Danio rerio]",
+      "length": 148
+    },
+    {
+      "organism": "Homo sapiens",
+      "db": "nuccore",
+      "accession": "NM_000518.5"
+    },
+    {
+      "db": "clinvar",
+      "accession": "VCV000015161",
+      "title": "NM_000518.5(HBB):c.79G>A (p.Glu27Lys)"
+    },
+    {
+      "db": "clinvar",
+      "accession": "VCV000015447",
+      "title": "NM_000518.5(HBB):c.92+5G>C"
+    }
+  ],
+  "files": [
+    {
+      "name": "clinvar_hbb.json",
+      "bytes": 23621,
+      "sha256": "647bf0269326ddea1b60428f44a83ae03695b0952bacc2e8ee91072a2ebf9d24"
+    },
+    {
+      "name": "hbb_human_mrna.fasta",
+      "bytes": 700,
+      "sha256": "ec3dafd5f4db5198cf12c778dc664f90c79305dfabc9483b22f5eaef34db6fbc"
+    },
+    {
+      "name": "hbb_human_mrna.gb",
+      "bytes": 22705,
+      "sha256": "c114b998f526a13ce7029a484f7d2679de9bc9f50a533d6e86ce5e644ca6c5d9"
+    },
+    {
+      "name": "hbb_orthologs_protein.fasta",
+      "bytes": 1219,
+      "sha256": "9e78baad4f2d6e12b4da5bf739e651093c290d2da0152fb0131166dd9ea05ba9"
+    }
+  ],
+  "local_blast_db": {
+    "file": "cg04_teachdb.fasta",
+    "bytes": 560253,
+    "sha256": "459926ce15dbfbeb1feba8d5d9e9220a42cc8f7c8debfaa14847d4c78919f8d9",
+    "source": "UniProtKB/Swiss-Prot via rest.uniprot.org (CC BY 4.0)",
+    "globins": {
+      "query": "(family:globin) AND (reviewed:true)",
+      "limit": null,
+      "records": 1201,
+      "uniprot_release": "2026_04"
+    },
+    "decoys": {
+      "query": "(reviewed:true) AND (organism_id:9606) AND (length:[100 TO 400]) NOT (family:globin)",
+      "limit": 800,
+      "records": 800,
+      "uniprot_release": "2026_04"
+    }
+  }
+}

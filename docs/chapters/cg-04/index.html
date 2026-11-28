@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Pairwise alignment and database search | Computational Genomics</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../start-here.html">Start here</a><a href="../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../setup.html">Setup</a><a href="../../for-educators.html">For educators</a><a href="../../about.html">About</a></nav></div></header>
+<main id="main">
+<h1 id="chapter-4-pairwise-alignment-and-database-search">Chapter 4: Pairwise alignment and database search</h1>
+<p class="lede">
+How do we decide whether two sequences are related? This chapter builds alignment from first principles, then uses BLAST to search a database and judge whether a hit means shared ancestry. The case study places two public variants on the human beta-globin (HBB) gene.
+</p>
+<p>
+<strong>Part II. Sequence analysis</strong> · About 5 to 6 hours in total · <a href="cg-04-kit.zip">Download the chapter kit</a> <span class="size">(.zip, 1.8 MB)</span>
+</p>
+<div class="card">
+<p><strong>🎯 After this chapter you should be able to:</strong></p>
+<ol type="1">
+<li><strong>Explain</strong> how substitution matrices, gap penalties and end conditions change an alignment score.</li>
+<li><strong>Trace</strong> the Needleman-Wunsch and Smith-Waterman matrices and tracebacks for two short sequences.</li>
+<li><strong>Run</strong> pairwise alignments and BLAST searches with standard tools and retrieve the matching database records.</li>
+<li><strong>Modify</strong> a global-alignment implementation into a semi-global or affine-gap variant and justify the change for a stated biological question.</li>
+<li><strong>Judge</strong> whether a BLAST hit supports a claim of homology, using its E-value, coverage and identity.</li>
+</ol>
+</div>
+<p class="progress" aria-live="polite">
+<span id="progress-count"></span> <span class="size">(saved in this browser only)</span>
+</p>
+<ol class="steps" data-chapter="cg-04">
+<li>
+<h2>
+Prepare <span class="time">· 15 min</span>
+</h2>
+<p>
+Decide where you will run the notebook: <strong>Google Colab</strong> (nothing to install) or <strong>your own computer</strong> (download the kit once). Follow <a href="../../setup.html">Setup</a>. You need basic Python.
+</p>
+<label class="check"><input type="checkbox" data-step="prepare"> I am set up</label>
+</li>
+<li>
+<h2>
+Read the chapter <span class="time">· 90 to 120 min</span>
+</h2>
+<p>
+Read it online or as a PDF. Do each <em>Try it yourself</em> box with pen and paper as you meet it: they prepare you for the notebook.
+</p>
+<p>
+<a class="btn" href="read.html">Read online</a> <a href="chapter.pdf">PDF</a> <span class="size">(927 KB)</span> · <a href="chapter.docx">Word</a> <span class="size">(655 KB)</span>
+</p>
+<label class="check"><input type="checkbox" data-step="read"> I have read the chapter</label>
+</li>
+<li>
+<h2>
+Review (optional) <span class="time">· 15 min or 58 min</span>
+</h2>
+<p>
+Look through the 14 lecture slides, or listen to the audio overview: two AI voices talk through the chapter. The audio is a second explanation, not a replacement for reading.
+</p>
+<p>
+<a href="slides.pdf">Slides (PDF)</a> <span class="size">(803 KB)</span> · <a href="slides.pptx">PowerPoint</a> <span class="size">(753 KB)</span> · <a href="podcast.html">Audio overview and transcript</a> <span class="size">(58 min)</span>
+</p>
+<label class="check"><input type="checkbox" data-step="review"> I have reviewed</label>
+</li>
+<li>
+<h2>
+Practise <span class="time">· 25 min</span>
+</h2>
+<p>
+Answer the 12 practice questions <strong>without</strong> looking back at the chapter. Any question you are unsure of tells you what to reread before the notebook. The quiz is not graded and has no answers here.
+</p>
+<p>
+<a class="btn" href="practice-quiz.html">Practice quiz</a> <a href="practice-quiz.pdf">PDF</a> <span class="size">(33 KB)</span>
+</p>
+<label class="check"><input type="checkbox" data-step="practise"> I have done the practice quiz</label>
+</li>
+<li>
+<h2>
+Investigate: talktorial CG-04 <span class="time">· 2.5 to 3 hours</span>
+</h2>
+<p>
+Six inquiries: load beta-globin protein records, code Needleman-Wunsch by hand, align proteins with BLOSUM62, try a semi-global alignment, search a small database with BLAST+ (with a shuffled-sequence control), and place two HBB variants on the gene. The code cells are empty: <a href="../../start-here.html#why-empty">here is why</a>. Run the Setup cell first.
+</p>
+<p>
+<a class="btn" href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">Open in Colab</a> <a href="talktorial/preview.html">Preview the notebook</a> · <a href="talktorial/CG-04.ipynb" download>Download notebook</a> <span class="size">(25 KB)</span>
+</p>
+<label class="check"><input type="checkbox" data-step="investigate" id="step-investigate"> I have finished the talktorial</label>
+</li>
+<li>
+<h2>
+Reflect and save <span class="time">· 15 min</span>
+</h2>
+<p>
+Answer the 🤔 reflection questions at the end of the notebook in your own words. Then save your work: in Colab, <em>File, Save a copy in Drive</em>; on your own computer, keep the notebook file.
+</p>
+<label class="check"><input type="checkbox" data-step="reflect"> I have reflected and saved my work</label>
+</li>
+</ol>
+<h2 id="data-and-sources">Data and sources</h2>
+<p>The notebook uses public records from NCBI (RefSeq protein and mRNA records, and ClinVar) and UniProtKB/Swiss-Prot, saved with the notebook on 27 November 2026 and listed with checksums in <code>talktorial/data/MANIFEST.json</code>. See the <a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/THIRD_PARTY_NOTICES.md">third-party data notices</a>. The case study is for education only, not medical advice.</p>
+<p>Found a mistake? <a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public/issues">Report it on GitHub</a>.</p>
+<script src="../../assets/progress.js" defer></script>
+
+</main>
+<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
+<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../about.html">About and how to cite</a></div></footer>
+</body>
+</html>
