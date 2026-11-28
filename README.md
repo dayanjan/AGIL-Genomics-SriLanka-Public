@@ -3,7 +3,7 @@
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![AGIL preprint](https://img.shields.io/badge/AGIL-EdArXiv%20preprint-blue.svg)](https://doi.org/10.35542/osf.io/k45fs_v1)
 
-Open course materials for a computational genomics course for computer-science undergraduates in Sri Lanka, taught with **AGIL (AI-Guided Inquiry Learning)**. Each chapter has a textbook chapter, lecture slides, an AI-generated audio overview, a practice quiz and a **talktorial**: a Jupyter notebook whose code cells are empty on purpose, so students write the code themselves with an AI assistant, guided by questions.
+Open course materials for a computational genomics course for computer-science undergraduates in Sri Lanka, taught with **AGIL (AI-Guided Inquiry Learning)**. Students work through each chapter in four steps: **listen** to an AI-generated podcast for the big picture, **read** the textbook chapter, **test** their knowledge with a practice quiz, and **do the talktorial**: a Jupyter notebook whose code cells are empty on purpose, so students write the code themselves with an AI assistant, guided by questions.
 
 > ## Students: start at the course site
 > ### **https://dayanjan.github.io/AGIL-Genomics-SriLanka-Public/**
@@ -34,7 +34,7 @@ docs/                       the course website (served by GitHub Pages)
   start-here.html           how to work through a chapter
   setup.html                Colab and local setup, including NCBI BLAST+
   chapters/cg-04/           everything for Chapter 4
-    index.html              the chapter page: six numbered steps
+    index.html              the chapter page: listen, read, test yourself, talktorial
     read.html               the chapter as a web page (also chapter.pdf, chapter.docx)
     slides.pdf, slides.pptx lecture slides with speaker notes
     podcast.html            audio overview (audio file is a release asset) and transcript
@@ -50,7 +50,7 @@ Chapter folders use fixed identifiers (`cg-04`), so links stay stable as chapter
 
 ## Running the talktorial
 
-- **Colab:** use the badge link above. The setup cell installs the packages and NCBI BLAST+, downloads the chapter data and checks it against the checksums in `MANIFEST.json`.
+- **Colab (any computer with a browser):** use the link above; the notebook runs on Google's computers, so students without a powerful computer can do it. The setup cell installs the packages and NCBI BLAST+, downloads the chapter data and checks it against the checksums in `MANIFEST.json`.
 - **Your own computer:** download `cg-04-kit.zip` from the chapter page, unzip it and follow [Setup](https://dayanjan.github.io/AGIL-Genomics-SriLanka-Public/setup.html).
 
 ## How these materials are made

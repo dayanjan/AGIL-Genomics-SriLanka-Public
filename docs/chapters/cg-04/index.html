@@ -15,7 +15,7 @@
 How do we decide whether two sequences are related? This chapter builds alignment from first principles, then uses BLAST to search a database and judge whether a hit means shared ancestry. The case study places two public variants on the human beta-globin (HBB) gene.
 </p>
 <p>
-<strong>Part II. Sequence analysis</strong> · About 5 to 6 hours in total · <a href="cg-04-kit.zip">Download the chapter kit</a> <span class="size">(.zip, 1.8 MB)</span>
+<strong>Part II. Sequence analysis</strong> · Four steps, about 6 hours in total · <a href="cg-04-kit.zip">Download the chapter kit</a> <span class="size">(.zip, 1.8 MB)</span>
 </p>
 <div class="card">
 <p><strong>🎯 After this chapter you should be able to:</strong></p>
@@ -33,69 +33,60 @@ How do we decide whether two sequences are related? This chapter builds alignmen
 <ol class="steps" data-chapter="cg-04">
 <li>
 <h2>
-Prepare <span class="time">· 15 min</span>
+Listen to the podcast <span class="time">· 58 min</span>
 </h2>
 <p>
-Decide where you will run the notebook: <strong>Google Colab</strong> (nothing to install) or <strong>your own computer</strong> (download the kit once). Follow <a href="../../setup.html">Setup</a>. You need basic Python.
+Start with the big picture. Two AI voices talk through the chapter: what alignment is for, how the scoring works, and the beta-globin case. You can listen on your phone, on the bus, or while doing something else. Do not worry about the details yet; the chapter gives you those.
 </p>
-<label class="check"><input type="checkbox" data-step="prepare"> I am set up</label>
+<p>
+<a class="btn" href="podcast.html">Listen</a> <span class="size">(audio, 22.1 MB; transcript on the same page)</span>
+</p>
+<label class="check"><input type="checkbox" data-step="listen"> I have listened to the podcast</label>
 </li>
 <li>
 <h2>
 Read the chapter <span class="time">· 90 to 120 min</span>
 </h2>
 <p>
-Read it online or as a PDF. Do each <em>Try it yourself</em> box with pen and paper as you meet it: they prepare you for the notebook.
+Now the details. Read it online or as a PDF, in two sittings if you like. Do each <em>Try it yourself</em> box with pen and paper as you meet it: they prepare you for the talktorial. The 14 lecture slides are a short summary you can use alongside.
 </p>
 <p>
-<a class="btn" href="read.html">Read online</a> <a href="chapter.pdf">PDF</a> <span class="size">(927 KB)</span> · <a href="chapter.docx">Word</a> <span class="size">(655 KB)</span>
+<a class="btn" href="read.html">Read online</a> <a href="chapter.pdf">PDF</a> <span class="size">(927 KB)</span> · <a href="chapter.docx">Word</a> <span class="size">(655 KB)</span> · <a href="slides.pdf">Slides</a> <span class="size">(803 KB)</span>
 </p>
 <label class="check"><input type="checkbox" data-step="read"> I have read the chapter</label>
 </li>
 <li>
 <h2>
-Review (optional) <span class="time">· 15 min or 58 min</span>
+Test your knowledge <span class="time">· 25 min</span>
 </h2>
 <p>
-Look through the 14 lecture slides, or listen to the audio overview: two AI voices talk through the chapter. The audio is a second explanation, not a replacement for reading.
-</p>
-<p>
-<a href="slides.pdf">Slides (PDF)</a> <span class="size">(803 KB)</span> · <a href="slides.pptx">PowerPoint</a> <span class="size">(753 KB)</span> · <a href="podcast.html">Audio overview and transcript</a> <span class="size">(58 min)</span>
-</p>
-<label class="check"><input type="checkbox" data-step="review"> I have reviewed</label>
-</li>
-<li>
-<h2>
-Practise <span class="time">· 25 min</span>
-</h2>
-<p>
-Answer the 12 practice questions <strong>without</strong> looking back at the chapter. Any question you are unsure of tells you what to reread before the notebook. The quiz is not graded and has no answers here.
+Answer the 12 practice questions <strong>without</strong> looking back at the chapter. Any question you are unsure of tells you what to reread before the talktorial. The quiz is not graded and has no answers here.
 </p>
 <p>
 <a class="btn" href="practice-quiz.html">Practice quiz</a> <a href="practice-quiz.pdf">PDF</a> <span class="size">(33 KB)</span>
 </p>
-<label class="check"><input type="checkbox" data-step="practise"> I have done the practice quiz</label>
+<label class="check"><input type="checkbox" data-step="test"> I have tested my knowledge</label>
 </li>
 <li>
 <h2>
-Investigate: talktorial CG-04 <span class="time">· 2.5 to 3 hours</span>
+Do the talktorial CG-04 <span class="time">· 2.5 to 3 hours</span>
 </h2>
 <p>
-Six inquiries: load beta-globin protein records, code Needleman-Wunsch by hand, align proteins with BLOSUM62, try a semi-global alignment, search a small database with BLAST+ (with a shuffled-sequence control), and place two HBB variants on the gene. The code cells are empty: <a href="../../start-here.html#why-empty">here is why</a>. Run the Setup cell first.
+Six inquiries: load beta-globin protein records, code Needleman-Wunsch by hand, align proteins with BLOSUM62, try a semi-global alignment, search a small database with BLAST+ (with a shuffled-sequence control), and place two HBB variants on the gene. The code cells are empty: <a href="../../start-here.html#why-empty">here is why</a>.
 </p>
 <p>
-<a class="btn" href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">Open in Colab</a> <a href="talktorial/preview.html">Preview the notebook</a> · <a href="talktorial/CG-04.ipynb" download>Download notebook</a> <span class="size">(25 KB)</span>
+<strong>No powerful computer? Use Google Colab.</strong> It runs the notebook on Google’s computers, so any laptop, tablet or lab PC with a web browser will do, and you install nothing. You need a Google account and an internet connection. Run the Setup cell first; it installs everything and downloads the data (about two minutes).
 </p>
-<label class="check"><input type="checkbox" data-step="investigate" id="step-investigate"> I have finished the talktorial</label>
-</li>
-<li>
-<h2>
-Reflect and save <span class="time">· 15 min</span>
-</h2>
 <p>
-Answer the 🤔 reflection questions at the end of the notebook in your own words. Then save your work: in Colab, <em>File, Save a copy in Drive</em>; on your own computer, keep the notebook file.
+<a class="btn" href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">Open in Colab</a> <a href="talktorial/preview.html">Preview the notebook</a>
 </p>
-<label class="check"><input type="checkbox" data-step="reflect"> I have reflected and saved my work</label>
+<p>
+<strong>Prefer your own computer?</strong> Download the <a href="cg-04-kit.zip">chapter kit</a> <span class="size">(.zip, 1.8 MB)</span> once and work offline. See <a href="../../setup.html">Setup</a>.
+</p>
+<p>
+When you finish, answer the 🤔 reflection questions at the end in your own words, then save your work (in Colab: <em>File, Save a copy in Drive</em>).
+</p>
+<label class="check"><input type="checkbox" data-step="talktorial" id="step-talktorial"> I have finished the talktorial and saved my work</label>
 </li>
 </ol>
 <h2 id="data-and-sources">Data and sources</h2>
