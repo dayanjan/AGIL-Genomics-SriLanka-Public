@@ -1,24 +1,17 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 4: Pairwise alignment and database search | Computational Genomics</title>
-<link rel="stylesheet" href="../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../start-here.html">Start here</a><a href="../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../setup.html">Setup</a><a href="../../for-educators.html">For educators</a><a href="../../about.html">About</a></nav></div></header>
-<main id="main">
-<h1 id="chapter-4-pairwise-alignment-and-database-search">Chapter 4: Pairwise alignment and database search</h1>
-<p class="lede">
-How do we decide whether two sequences are related? This chapter builds alignment from first principles, then uses BLAST to search a database and judge whether a hit means shared ancestry. The case study places two public variants on the human beta-globin (HBB) gene.
-</p>
-<p>
-<strong>Part II. Sequence analysis</strong> · Four steps, about 5 to 6 hours in total · <a href="cg-04-kit.zip">Download the chapter kit</a> <span class="size">(.zip, 1.8 MB)</span>
-</p>
-<div class="card">
-<p><strong>🎯 After this chapter you should be able to:</strong></p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Pairwise alignment and database search | Computational Genomics</title><link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="chapter-page"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../index.html"><span class="brand-mark">A<span>C</span>GT</span><span>Computational Genomics</span></a><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../start-here.html">Start here</a><a href="../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../setup.html">Setup</a><a href="../../for-educators.html">For educators</a><a href="../../about.html">About</a></nav></div></header>
+<section class="chapter-hero"><div class="chapter-hero-inner">
+<p class="eyebrow">Chapter 04 · Part II · Sequence analysis</p><h1>Pairwise alignment and database search</h1>
+<p class="hero-lede">How do we decide whether two sequences are related? This chapter builds alignment from first principles, then uses BLAST to search a database and judge whether a hit means shared ancestry. The case study places two public variants on the human beta-globin (HBB) gene.</p>
+<div class="hero-pills"><span>4 steps · about 5 to 6 hours</span><a href="cg-04-kit.zip" download>Download the chapter kit · 1.8 MB</a></div>
+<div class="hero-progress"><div><span id="progress-count" aria-live="polite">0 of 4 steps done</span><span>saved in this browser</span></div><div class="progress-track"><span id="progress-bar"></span></div></div>
+</div></section><main id="main" class="wide"><details class="outcomes card">
+<summary>
+What you will be able to do after this chapter
+</summary>
 <ol type="1">
 <li><strong>Explain</strong> how substitution matrices, gap penalties and end conditions change an alignment score.</li>
 <li><strong>Trace</strong> the Needleman-Wunsch and Smith-Waterman matrices and tracebacks for two short sequences.</li>
@@ -26,26 +19,32 @@ How do we decide whether two sequences are related? This chapter builds alignmen
 <li><strong>Modify</strong> a global-alignment implementation into a semi-global or affine-gap variant and justify the change for a stated biological question.</li>
 <li><strong>Judge</strong> whether a BLAST hit supports a claim of homology, using its E-value, coverage and identity.</li>
 </ol>
-</div>
-<p class="progress" aria-live="polite">
-<span id="progress-count"></span> <span class="size">(saved in this browser only)</span>
-</p>
+</details>
 <ol class="steps" data-chapter="cg-04">
 <li>
+<div class="step-number" aria-hidden="true">
+1
+</div>
+<div class="step-card">
 <h2>
-Listen to the podcast <span class="time">· 58 min</span>
+Listen to the podcast <span class="time">58 min</span>
 </h2>
 <p>
 Start with the big picture. Two AI voices talk through the chapter: what alignment is for, how the scoring works, and the beta-globin case. You can listen on your phone, on the bus, or while doing something else. Do not worry about the details yet; the chapter gives you those.
 </p>
 <p>
-<a class="btn" href="podcast.html">Listen</a> <span class="size">(audio, 22.1 MB; transcript on the same page)</span>
+<a class="btn" href="podcast.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Listen</a> <span class="size">(audio, 22.1 MB; transcript on the same page)</span>
 </p>
-<label class="check"><input type="checkbox" data-step="listen"> I have listened to the podcast</label>
+<p><label class="check"><input type="checkbox" data-step="listen"> <span>I have listened to the podcast</span></label></p>
+</div>
 </li>
 <li>
+<div class="step-number" aria-hidden="true">
+2
+</div>
+<div class="step-card">
 <h2>
-Read the chapter <span class="time">· 90 to 120 min</span>
+Read the chapter <span class="time">90 to 120 min</span>
 </h2>
 <p>
 Now the details. Read it online or as a PDF, in two sittings if you like. Do each <em>Try it yourself</em> box with pen and paper as you meet it: they prepare you for the talktorial. The 14 lecture slides are a short summary you can use alongside.
@@ -53,11 +52,16 @@ Now the details. Read it online or as a PDF, in two sittings if you like. Do eac
 <p>
 <a class="btn" href="read.html">Read online</a> <a href="chapter.pdf">PDF</a> <span class="size">(927 KB)</span> · <a href="chapter.docx">Word</a> <span class="size">(656 KB)</span> · <a href="slides.pdf">Slides</a> <span class="size">(803 KB)</span>
 </p>
-<label class="check"><input type="checkbox" data-step="read"> I have read the chapter</label>
+<p><label class="check"><input type="checkbox" data-step="read"> <span>I have read the chapter</span></label></p>
+</div>
 </li>
 <li>
+<div class="step-number" aria-hidden="true">
+3
+</div>
+<div class="step-card">
 <h2>
-Test your knowledge <span class="time">· 25 min</span>
+Test your knowledge <span class="time">25 min</span>
 </h2>
 <p>
 Answer the 12 practice questions <strong>without</strong> looking back at the chapter. Any question you are unsure of tells you what to reread before the talktorial. The quiz is not graded and has no answers here.
@@ -65,37 +69,57 @@ Answer the 12 practice questions <strong>without</strong> looking back at the ch
 <p>
 <a class="btn" href="practice-quiz.html">Practice quiz</a> <a href="practice-quiz.pdf">PDF</a> <span class="size">(33 KB)</span>
 </p>
-<label class="check"><input type="checkbox" data-step="test"> I have tested my knowledge</label>
+<p><label class="check"><input type="checkbox" data-step="test"> <span>I have tested my knowledge</span></label></p>
+</div>
 </li>
-<li>
+<li id="step-talktorial">
+<div class="step-number" aria-hidden="true">
+4
+</div>
+<div class="step-card">
 <h2>
-Do the talktorial CG-04 <span class="time">· 90 to 150 min</span>
+Do the talktorial CG-04 <span class="time">90 to 150 min</span>
 </h2>
 <p>
 Six inquiries: load beta-globin protein records, code Needleman-Wunsch by hand, align proteins with BLOSUM62, try a semi-global alignment, search a small database with BLAST+ (with a shuffled-sequence control), and place two HBB variants on the gene. The code cells are empty: <a href="../../start-here.html#why-empty">here is why</a>.
 </p>
+<div class="talk-options">
+<div class="option recommended">
+<small>Recommended</small>
+<h3>
+Google Colab
+</h3>
 <p>
-<strong>No powerful computer? Use Google Colab.</strong> It runs the notebook on Google’s computers, so any laptop, tablet or lab PC with a web browser will do, and you install nothing. You need a Google account and an internet connection. Run the Setup cell first; it installs everything and downloads the data (about two minutes).
+<strong>No powerful computer?</strong> It runs the notebook on Google’s computers, so any laptop, tablet or lab PC with a web browser will do, and you install nothing. You need a Google account and an internet connection. Run the Setup cell first; it installs everything and downloads the data (about two minutes).
 </p>
 <p>
-<a class="btn" href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">Open in Colab</a> <a href="talktorial/preview.html">Preview the notebook</a>
+<a class="btn amber" href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">Open in Colab</a> <a href="talktorial/preview.html">Preview the notebook</a>
+</p>
+</div>
+<div class="option">
+<small>Offline</small>
+<h3>
+Your own computer
+</h3>
+<p>
+<strong>Prefer your own computer?</strong> Download the chapter kit once and work offline. See <a href="../../setup.html">Setup</a>.
 </p>
 <p>
-<strong>Prefer your own computer?</strong> Download the <a href="cg-04-kit.zip">chapter kit</a> <span class="size">(.zip, 1.8 MB)</span> once and work offline. See <a href="../../setup.html">Setup</a>.
+<a class="btn secondary" href="cg-04-kit.zip">Download kit · 1.8 MB</a>
 </p>
+</div>
+</div>
 <p>
-When you finish, answer the 🤔 reflection questions at the end in your own words, then save your work (in Colab: <em>File, Save a copy in Drive</em>).
+When you finish, answer the reflection questions at the end in your own words, then save your work (in Colab: <em>File, Save a copy in Drive</em>).
 </p>
-<label class="check"><input type="checkbox" data-step="talktorial" id="step-talktorial"> I have finished the talktorial and saved my work</label>
+<p><label class="check"><input type="checkbox" data-step="talktorial"> <span>I have finished the talktorial and saved my work</span></label></p>
+</div>
 </li>
 </ol>
 <h2 id="data-and-sources">Data and sources</h2>
 <p>The notebook uses public records from NCBI (RefSeq protein and mRNA records, and ClinVar) and UniProtKB/Swiss-Prot, saved with the notebook on 27 November 2026 and listed with checksums in <code>talktorial/data/MANIFEST.json</code>. See the <a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/THIRD_PARTY_NOTICES.md">third-party data notices</a>. The case study is for education only, not medical advice.</p>
 <p>Found a mistake? <a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public/issues">Report it on GitHub</a>.</p>
 <script src="../../assets/progress.js" defer></script>
-
 </main>
-<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
-<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../about.html">About and how to cite</a></div></footer>
-</body>
-</html>
+<footer class="site"><div><span>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0</span><span class="footer-links"><a href="../../about.html">About and how to cite</a><a href="../../for-educators.html">For educators</a><a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a></span></div></footer>
+</body></html>

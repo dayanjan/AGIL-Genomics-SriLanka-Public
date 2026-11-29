@@ -7,6 +7,7 @@
   try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { saved = {}; }
   var boxes = list.querySelectorAll("input[type=checkbox][data-step]");
   var out = document.getElementById("progress-count");
+  var bar = document.getElementById("progress-bar");
   function render() {
     var n = 0;
     boxes.forEach(function (b) {
@@ -14,6 +15,7 @@
       if (b.checked) { n++; li.classList.add("done"); } else { li.classList.remove("done"); }
     });
     if (out) out.textContent = n + " of " + boxes.length + " steps done";
+    if (bar) bar.style.width = (boxes.length ? n / boxes.length * 100 : 0) + "%";
   }
   boxes.forEach(function (b) {
     b.checked = !!saved[b.getAttribute("data-step")];

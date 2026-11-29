@@ -1,64 +1,130 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computational Genomics | Computational Genomics</title>
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="index.html">Computational Genomics</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="start-here.html">Start here</a><a href="chapters/cg-04/">Chapter 4</a><a href="setup.html">Setup</a><a href="for-educators.html">For educators</a><a href="about.html">About</a></nav></div></header>
-<main id="main">
-<h1 id="computational-genomics-from-sequence-to-clinic">Computational Genomics: From Sequence to Clinic</h1>
-<p class="lede">
-Open course materials for computer-science undergraduates in Sri Lanka. Each chapter gives you a podcast to listen to, a textbook chapter to read, a practice quiz and a <strong>talktorial</strong>: a Jupyter notebook where you write the code yourself, with an AI assistant, guided by questions.
-</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational Genomics | Computational Genomics</title><link rel="stylesheet" href="assets/site.css"></head>
+<body class="home-page"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="index.html"><span class="brand-mark">A<span>C</span>GT</span><span>Computational Genomics</span></a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="start-here.html">Start here</a><a href="chapters/cg-04/">Chapter 4</a><a href="setup.html">Setup</a><a href="for-educators.html">For educators</a><a href="about.html">About</a></nav></div></header>
+<section class="home-hero"><div class="hero-inner">
+<div><p class="eyebrow">Open course · Sri Lanka</p><h1>Computational Genomics</h1>
+<p class="hero-subtitle">From sequence to clinic</p>
+<p class="hero-lede">Open course materials for computer-science undergraduates in Sri Lanka. Each chapter gives you a podcast to listen to, a textbook chapter to read, a practice quiz and a <strong>talktorial</strong>: a Jupyter notebook where you write the code yourself, with an AI assistant, guided by questions.</p>
+<p class="hero-actions"><a class="btn amber" href="chapters/cg-04/">Start Chapter 4</a><a class="btn hero-secondary" href="#how">How the course works</a></p></div>
+<figure class="alignment-figure"><div class="alignment" role="img" aria-label="Alignment of the HBB reference c.70 to c.90 with the HbE variant: 20 matches and one mismatch at position 10, G to A."><div><span>ref </span>GTTGGTGGT<mark>G</mark>AGGCCCTGGGC</div><div><span>    </span>|||||||||<b>·</b>|||||||||||</div><div><span>HbE </span>GTTGGTGGT<mark>A</mark>AGGCCCTGGGC</div></div><figcaption>One letter apart. Chapter 4 asks what that difference means, and what an alignment can and cannot tell you. HBB c.70 to c.90, NM_000518.5.</figcaption></figure>
+</div></section><main id="main" class="wide"><section id="how" class="home-section steps-section">
+<h2>
+Four steps in every chapter
+</h2>
 <p>
-<a class="btn" href="chapters/cg-04/">Start Chapter 4 (sample)</a> <a class="btn secondary" href="start-here.html">How this course works</a>
+Each step builds on the one before. Tick them off on the chapter page as you go.
 </p>
-<h2 id="how-this-course-works">How this course works</h2>
-<ol type="1">
-<li><strong>Listen</strong> to the podcast for the big picture.</li>
-<li><strong>Read</strong> the chapter and try the short exercises in it.</li>
-<li><strong>Test your knowledge</strong> with a practice quiz that shows you what to reread.</li>
-<li><strong>Do the talktorial</strong>: predict, ask your AI assistant, write the code, check the result, and explain it. It runs in Google Colab, so you do not need a powerful computer.</li>
+<ol class="home-steps">
+<li>
+<div>
+<span>01</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+</div>
+<h3>
+Listen
+</h3>
+<p>
+Listen to the podcast for the big picture.
+</p>
+<small>About 1 hour</small>
+</li>
+<li>
+<div>
+<span>02</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>
+</div>
+<h3>
+Read
+</h3>
+<p>
+Read the chapter and try the short exercises in it.
+</p>
+<small>1.5 to 2 hours</small>
+</li>
+<li>
+<div>
+<span>03</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg>
+</div>
+<h3>
+Test your knowledge
+</h3>
+<p>
+Use a practice quiz to see what to reread. Not graded.
+</p>
+<small>25 minutes</small>
+</li>
+<li>
+<div>
+<span>04</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+</div>
+<h3>
+Do the talktorial
+</h3>
+<p>
+Predict, ask your AI assistant, write the code, check the result, and explain it.
+</p>
+<small>1.5 to 2.5 hours</small>
+</li>
 </ol>
-<p>The code cells in each talktorial are <strong>empty on purpose</strong>. Writing the code, with help, is how you learn it. <a href="start-here.html#why-empty">Read why</a>.</p>
-<h2 id="chapters">Chapters</h2>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>Chapter</th>
-<th>Topic</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>4</td>
-<td><a href="chapters/cg-04/">Pairwise alignment and database search</a></td>
-<td>Sample chapter, available now</td>
-</tr>
-</tbody>
-</table>
-<p>This is a sample. More chapters are being planned with partner institutions in Sri Lanka.</p>
-<h2 id="before-you-start">Before you start</h2>
-<ul>
-<li>You can work in <strong>Google Colab</strong> (nothing to install, needs internet) or on <strong>your own computer</strong> (download once, then work offline). See <a href="setup.html">Setup</a>.</li>
-<li>You need basic Python. You do not need a biology background beyond what the chapter explains.</li>
-</ul>
+<p>
+The code cells in each talktorial are <strong>empty on purpose</strong>. Writing the code, with help, is how you learn it. <a href="start-here.html#why-empty">Read why</a>.
+</p>
+</section>
+<section class="home-section">
+<h2>
+Chapters
+</h2>
+<div class="chapter-grid">
+<a class="chapter-card" href="chapters/cg-04/">
+<p>
+<span>CHAPTER 04</span><em>Available now</em>
+</p>
+<h3>
+Pairwise alignment and database search
+</h3>
+<p>
+Build alignment from first principles, search a database with BLAST, and judge whether a hit means shared ancestry. Case study: two variants on the human beta-globin gene.
+</p>
+<strong>Open the chapter <span aria-hidden="true">→</span></strong></a>
+<div class="more-card">
+<strong>More chapters are on the way</strong>
+<p>
+This is a sample. More chapters are being planned with partner institutions in Sri Lanka.
+</p>
+</div>
+</div>
+</section>
+<section class="home-section computer-section">
+<h2>
+You do not need a powerful computer
+</h2>
+<div class="computer-grid">
+<div class="computer-card recommended">
+<small>Recommended</small>
+<h3>
+Google Colab, in your browser
+</h3>
+<p>
+Nothing to install; it needs internet. The talktorial runs on Google’s computers, so any laptop, tablet or lab PC will do.
+</p>
+</div>
+<div class="computer-card">
+<small>Offline</small>
+<h3>
+Your own computer
+</h3>
+<p>
+Download once, then work offline. See <a href="setup.html">Setup</a>.
+</p>
+</div>
+</div>
+<p>
+You need basic Python. You do not need a biology background beyond what the chapter explains.
+</p>
 <p class="size">
 Materials are licensed CC BY-NC 4.0. See <a href="about.html">About</a> for how they were made and checked.
 </p>
-
+</section>
 </main>
-<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
-<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="about.html">About and how to cite</a></div></footer>
-</body>
-</html>
+<footer class="site"><div><span>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0</span><span class="footer-links"><a href="about.html">About and how to cite</a><a href="for-educators.html">For educators</a><a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a></span></div></footer>
+</body></html>

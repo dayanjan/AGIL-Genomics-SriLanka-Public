@@ -1,10 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 4: Pairwise alignment and database search | Computational Genomics</title>
-<style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Pairwise alignment and database search | Computational Genomics</title><style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -114,117 +110,11 @@
 <link rel="stylesheet" href="../../assets/book.css">
 <script>window.MathJax={tex:{inlineMath:[],displayMath:[["$$","$$"]]},options:{processHtmlClass:"math"}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<link rel="stylesheet" href="../../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="../../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../../index.html">Home</a><a href="../../../start-here.html">Start here</a><a href="../../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../../setup.html">Setup</a><a href="../../../for-educators.html">For educators</a><a href="../../../about.html">About</a></nav></div></header>
-<main id="main">
-<p class="crumbs"><a href="./">Chapter 4</a> ›</p>
-<p class="size">Also as <a href="chapter.pdf">PDF</a> (927 KB).</p><div class="chapter-body">
-<nav id="TOC" role="doc-toc"><details class="toc"><summary>Contents</summary>
-<ul>
-<li><a href="#chapter-4-pairwise-alignment-and-database-search"
-id="toc-chapter-4-pairwise-alignment-and-database-search">Chapter 4:
-Pairwise Alignment and Database Search</a>
-<ul>
-<li><a href="#opening-vignette" id="toc-opening-vignette">Opening
-vignette</a></li>
-<li><a href="#chapter-outline" id="toc-chapter-outline">Chapter
-outline</a></li>
-<li><a href="#learning-objectives" id="toc-learning-objectives">Learning
-objectives</a></li>
-<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
-<li><a href="#alignment-as-a-model-question-assumptions-score"
-id="toc-alignment-as-a-model-question-assumptions-score">4.1 Alignment
-as a model: question, assumptions, score</a></li>
-<li><a href="#substitution-matrices-and-gap-penalties"
-id="toc-substitution-matrices-and-gap-penalties">4.2 Substitution
-matrices and gap penalties</a>
-<ul>
-<li><a href="#why-identity-scoring-is-too-crude"
-id="toc-why-identity-scoring-is-too-crude">Why identity scoring is too
-crude</a></li>
-<li><a href="#dayhoff-model-matrices-and-blosum"
-id="toc-dayhoff-model-matrices-and-blosum">Dayhoff-model matrices and
-BLOSUM</a></li>
-<li><a href="#choosing-a-matrix" id="toc-choosing-a-matrix">Choosing a
-matrix</a></li>
-<li><a href="#gap-penalties" id="toc-gap-penalties">Gap
-penalties</a></li>
-<li><a href="#end-gaps" id="toc-end-gaps">End gaps</a></li>
-<li><a href="#affine-gaps-in-algorithms-and-tools"
-id="toc-affine-gaps-in-algorithms-and-tools">Affine gaps in algorithms
-and tools</a></li>
-</ul></li>
-<li><a href="#global-alignment-the-needleman-wunsch-recurrence"
-id="toc-global-alignment-the-needleman-wunsch-recurrence">4.3 Global
-alignment: the Needleman-Wunsch recurrence</a>
-<ul>
-<li><a href="#the-dynamic-programming-idea"
-id="toc-the-dynamic-programming-idea">The dynamic-programming
-idea</a></li>
-<li><a href="#the-recurrence" id="toc-the-recurrence">The
-recurrence</a></li>
-<li><a href="#traceback-and-ties" id="toc-traceback-and-ties">Traceback
-and ties</a></li>
-<li><a href="#a-short-implementation" id="toc-a-short-implementation">A
-short implementation</a></li>
-</ul></li>
-<li><a href="#local-and-semi-global-alignment"
-id="toc-local-and-semi-global-alignment">4.4 Local and semi-global
-alignment</a>
-<ul>
-<li><a href="#smith-waterman-the-local-alignment"
-id="toc-smith-waterman-the-local-alignment">Smith-Waterman: the local
-alignment</a></li>
-<li><a
-href="#semi-global-alignment-fitting-a-short-sequence-into-a-long-one"
-id="toc-semi-global-alignment-fitting-a-short-sequence-into-a-long-one">Semi-global
-alignment: fitting a short sequence into a long one</a></li>
-</ul></li>
-<li><a href="#complexity-memory-and-how-exact-method-costs-scale"
-id="toc-complexity-memory-and-how-exact-method-costs-scale">4.5
-Complexity, memory and how exact-method costs scale</a></li>
-<li><a href="#seeds-and-heuristics-how-blast-works"
-id="toc-seeds-and-heuristics-how-blast-works">4.6 Seeds and heuristics:
-how BLAST works</a>
-<ul>
-<li><a href="#from-score-to-significance"
-id="toc-from-score-to-significance">From score to significance</a></li>
-</ul></li>
-<li><a href="#reading-an-alignment-and-a-hit-list-without-overclaiming"
-id="toc-reading-an-alignment-and-a-hit-list-without-overclaiming">4.7
-Reading an alignment and a hit list without overclaiming</a>
-<ul>
-<li><a href="#homology-and-the-e-value"
-id="toc-homology-and-the-e-value">Homology and the E-value</a></li>
-<li><a href="#homology-is-not-function"
-id="toc-homology-is-not-function">Homology is not function</a></li>
-<li><a href="#coverage-and-identity"
-id="toc-coverage-and-identity">Coverage and identity</a></li>
-<li><a href="#records-you-will-meet"
-id="toc-records-you-will-meet">Records you will meet</a></li>
-</ul></li>
-<li><a href="#key-terms" id="toc-key-terms">Key terms</a></li>
-<li><a href="#chapter-summary" id="toc-chapter-summary">Chapter
-summary</a></li>
-<li><a href="#practice-problems" id="toc-practice-problems">Practice
-problems</a></li>
-<li><a href="#review-questions" id="toc-review-questions">Review
-questions</a></li>
-<li><a href="#case-study" id="toc-case-study">Case study</a>
-<ul>
-<li><a href="#case-study-locating-hbe-and-ivs1-5-on-the-hbb-reference"
-id="toc-case-study-locating-hbe-and-ivs1-5-on-the-hbb-reference">Case
-study: locating HbE and IVS1-5 on the <em>HBB</em> reference</a></li>
-</ul></li>
-<li><a href="#further-reading" id="toc-further-reading">Further
-reading</a></li>
-<li><a href="#references" id="toc-references">References</a></li>
-</ul></li>
-</ul>
-</details></nav>
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="reading-page"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../index.html"><span class="brand-mark">A<span>C</span>GT</span><span>Computational Genomics</span></a><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../start-here.html">Start here</a><a href="../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../setup.html">Setup</a><a href="../../for-educators.html">For educators</a><a href="../../about.html">About</a></nav></div></header>
+<section class="site-chapter-band"><div><p class="eyebrow">Chapter 04</p><h1>Pairwise alignment and database search</h1><p>9,561 words · 90 to 120 min · <a href="chapter.pdf">PDF (927 KB)</a> · <a href="chapter.docx">Word</a></p></div></section><nav class="step-strip" aria-label="Chapter steps"><a href="podcast.html">1 Listen</a><a href="read.html" aria-current="step">2 Read</a><a href="practice-quiz.html">3 Test</a><a href="./#step-talktorial">4 Talktorial</a></nav><div class="reader-progress" aria-hidden="true"><span></span></div><main id="main" class="wide"><details class="mobile-toc"><summary>Contents</summary><ol><li><a href="#opening-vignette" data-section="opening-vignette">Opening vignette</a></li><li><a href="#chapter-outline" data-section="chapter-outline">Chapter outline</a></li><li><a href="#learning-objectives" data-section="learning-objectives">Learning objectives</a></li><li><a href="#introduction" data-section="introduction">Introduction</a></li><li><a href="#alignment-as-a-model-question-assumptions-score" data-section="alignment-as-a-model-question-assumptions-score"><span>4.1</span>Alignment as a model: question, assumptions, score</a></li><li><a href="#substitution-matrices-and-gap-penalties" data-section="substitution-matrices-and-gap-penalties"><span>4.2</span>Substitution matrices and gap penalties</a></li><li><a href="#global-alignment-the-needleman-wunsch-recurrence" data-section="global-alignment-the-needleman-wunsch-recurrence"><span>4.3</span>Global alignment: the Needleman-Wunsch recurrence</a></li><li><a href="#local-and-semi-global-alignment" data-section="local-and-semi-global-alignment"><span>4.4</span>Local and semi-global alignment</a></li><li><a href="#complexity-memory-and-how-exact-method-costs-scale" data-section="complexity-memory-and-how-exact-method-costs-scale"><span>4.5</span>Complexity, memory and how exact-method costs scale</a></li><li><a href="#seeds-and-heuristics-how-blast-works" data-section="seeds-and-heuristics-how-blast-works"><span>4.6</span>Seeds and heuristics: how BLAST works</a></li><li><a href="#reading-an-alignment-and-a-hit-list-without-overclaiming" data-section="reading-an-alignment-and-a-hit-list-without-overclaiming"><span>4.7</span>Reading an alignment and a hit list without overclaiming</a></li><li><a href="#key-terms" data-section="key-terms">Key terms</a></li><li><a href="#chapter-summary" data-section="chapter-summary">Chapter summary</a></li><li><a href="#practice-problems" data-section="practice-problems">Practice problems</a></li><li><a href="#review-questions" data-section="review-questions">Review questions</a></li><li><a href="#case-study" data-section="case-study">Case study</a></li><li><a href="#further-reading" data-section="further-reading">Further reading</a></li></ol></details><div class="reading-layout"><aside class="desktop-toc" aria-label="In this chapter"><p>In this chapter</p><ol><li><a href="#opening-vignette" data-section="opening-vignette">Opening vignette</a></li><li><a href="#chapter-outline" data-section="chapter-outline">Chapter outline</a></li><li><a href="#learning-objectives" data-section="learning-objectives">Learning objectives</a></li><li><a href="#introduction" data-section="introduction">Introduction</a></li><li><a href="#alignment-as-a-model-question-assumptions-score" data-section="alignment-as-a-model-question-assumptions-score"><span>4.1</span>Alignment as a model: question, assumptions, score</a></li><li><a href="#substitution-matrices-and-gap-penalties" data-section="substitution-matrices-and-gap-penalties"><span>4.2</span>Substitution matrices and gap penalties</a></li><li><a href="#global-alignment-the-needleman-wunsch-recurrence" data-section="global-alignment-the-needleman-wunsch-recurrence"><span>4.3</span>Global alignment: the Needleman-Wunsch recurrence</a></li><li><a href="#local-and-semi-global-alignment" data-section="local-and-semi-global-alignment"><span>4.4</span>Local and semi-global alignment</a></li><li><a href="#complexity-memory-and-how-exact-method-costs-scale" data-section="complexity-memory-and-how-exact-method-costs-scale"><span>4.5</span>Complexity, memory and how exact-method costs scale</a></li><li><a href="#seeds-and-heuristics-how-blast-works" data-section="seeds-and-heuristics-how-blast-works"><span>4.6</span>Seeds and heuristics: how BLAST works</a></li><li><a href="#reading-an-alignment-and-a-hit-list-without-overclaiming" data-section="reading-an-alignment-and-a-hit-list-without-overclaiming"><span>4.7</span>Reading an alignment and a hit list without overclaiming</a></li><li><a href="#key-terms" data-section="key-terms">Key terms</a></li><li><a href="#chapter-summary" data-section="chapter-summary">Chapter summary</a></li><li><a href="#practice-problems" data-section="practice-problems">Practice problems</a></li><li><a href="#review-questions" data-section="review-questions">Review questions</a></li><li><a href="#case-study" data-section="case-study">Case study</a></li><li><a href="#further-reading" data-section="further-reading">Further reading</a></li></ol></aside><article class="chapter-body">
+
 <!-- CANONICAL-CHAPTER -->
 <!-- TOPIC: Pairwise alignment and database search -->
 <!-- PATHS: A, B -->
@@ -332,7 +222,7 @@ interpretation.</p>
 </section>
 <section id="alignment-as-a-model-question-assumptions-score"
 class="level2">
-<h2>4.1 Alignment as a model: question, assumptions, score</h2>
+<h2><span class="section-number">4.1</span> Alignment as a model: question, assumptions, score</h2>
 <p>Nethmi has two sequences on her screen and asks whether they are
 related. To answer, she must first align them.</p>
 <p>A pairwise alignment writes two sequences one above the other. Gap
@@ -381,7 +271,7 @@ the score alone.</p>
 alignment that maximises their total.</p>
 </section>
 <section id="substitution-matrices-and-gap-penalties" class="level2">
-<h2>4.2 Substitution matrices and gap penalties</h2>
+<h2><span class="section-number">4.2</span> Substitution matrices and gap penalties</h2>
 <section id="why-identity-scoring-is-too-crude" class="level3">
 <h3>Why identity scoring is too crude</h3>
 <p>The simplest scheme rewards a match and penalises a mismatch. This
@@ -614,7 +504,7 @@ from BLOSUM62.</p></li>
 </section>
 <section id="global-alignment-the-needleman-wunsch-recurrence"
 class="level2">
-<h2>4.3 Global alignment: the Needleman-Wunsch recurrence</h2>
+<h2><span class="section-number">4.3</span> Global alignment: the Needleman-Wunsch recurrence</h2>
 <section id="the-dynamic-programming-idea" class="level3">
 <h3>The dynamic-programming idea</h3>
 <p>Suppose we want the best alignment of sequences <span
@@ -852,7 +742,7 @@ the score. A correct score can hide an incorrect traceback.</p>
 </section>
 </section>
 <section id="local-and-semi-global-alignment" class="level2">
-<h2>4.4 Local and semi-global alignment</h2>
+<h2><span class="section-number">4.4</span> Local and semi-global alignment</h2>
 <p>Needleman-Wunsch aligns every residue in both sequences. This suits
 sequences expected to match end to end, not questions about one region.
 A protein may contain one conserved domain inside a longer, dissimilar
@@ -1026,7 +916,7 @@ why.</p>
 </section>
 <section id="complexity-memory-and-how-exact-method-costs-scale"
 class="level2">
-<h2>4.5 Complexity, memory and how exact-method costs scale</h2>
+<h2><span class="section-number">4.5</span> Complexity, memory and how exact-method costs scale</h2>
 <p>Each matrix cell needs a constant amount of work: three additions and
 one maximum. A matrix for lengths <span
 class="math inline"><em>n</em></span> and <span
@@ -1081,7 +971,7 @@ similarities.</p>
 </div>
 </section>
 <section id="seeds-and-heuristics-how-blast-works" class="level2">
-<h2>4.6 Seeds and heuristics: how BLAST works</h2>
+<h2><span class="section-number">4.6</span> Seeds and heuristics: how BLAST works</h2>
 <p>The Basic Local Alignment Search Tool (BLAST) avoids filling the full
 matrix for every database sequence. Its seed, extend and evaluate steps
 reduce the candidate regions needing costly alignment.</p>
@@ -1292,7 +1182,7 @@ shown on the page.</p>
 </section>
 <section id="reading-an-alignment-and-a-hit-list-without-overclaiming"
 class="level2">
-<h2>4.7 Reading an alignment and a hit list without overclaiming</h2>
+<h2><span class="section-number">4.7</span> Reading an alignment and a hit list without overclaiming</h2>
 <p>A search returns a list of hits, each with a score and an E-value.
 Running the search is only the first step. The main task is deciding
 what the results support and what they do not support.</p>
@@ -1948,9 +1838,6 @@ href="https://www.ncbi.nlm.nih.gov/clinvar/variation/15436/">https://www.ncbi.nl
 </div>
 </section>
 </section>
-</div><nav class="pager"><a href="./">‹ Back to the chapter steps</a><a href="practice-quiz.html">Next: practice quiz ›</a></nav>
-</main>
-<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
-<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../../about.html">About and how to cite</a></div></footer>
-</body>
-</html>
+<section class="reading-finish"><p class="eyebrow">Finished reading?</p><h2>Next: test your knowledge</h2><p><a class="btn" href="practice-quiz.html">Open the practice quiz</a></p><a href="./">Back to the chapter steps</a></section></article></div><nav class="mobile-section-nav" aria-label="Section navigation"><a class="prev" href="#">Previous section</a><a class="next" href="#">Next section</a></nav><script src="../../assets/reader.js" defer></script></main>
+<footer class="site"><div><span>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0</span><span class="footer-links"><a href="../../about.html">About and how to cite</a><a href="../../for-educators.html">For educators</a><a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a></span></div></footer>
+</body></html>

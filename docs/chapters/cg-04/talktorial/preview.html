@@ -1,16 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talktorial CG-04 (preview) | Computational Genomics</title>
-<link rel="stylesheet" href="../../../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="bar"><a class="brand" href="../../../../index.html">Computational Genomics</a><nav aria-label="Main"><a href="../../../../index.html">Home</a><a href="../../../../start-here.html">Start here</a><a href="../../../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../../../setup.html">Setup</a><a href="../../../../for-educators.html">For educators</a><a href="../../../../about.html">About</a></nav></div></header>
-<main id="main">
-<p class="crumbs"><a href="../">Chapter 4</a> ›</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talktorial CG-04 (preview) | Computational Genomics</title><link rel="stylesheet" href="../../../assets/site.css"></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="../../../index.html"><span class="brand-mark">A<span>C</span>GT</span><span>Computational Genomics</span></a><nav aria-label="Main"><a href="../../../index.html">Home</a><a href="../../../start-here.html">Start here</a><a href="../../../chapters/cg-04/" aria-current="page">Chapter 4</a><a href="../../../setup.html">Setup</a><a href="../../../for-educators.html">For educators</a><a href="../../../about.html">About</a></nav></div></header>
+<main id="main"><p class="crumbs"><a href="../">Chapter 4</a> ›</p>
 <p class="note">This is a read-only preview. To work on it, <a href="https://colab.research.google.com/github/dayanjan/AGIL-Genomics-SriLanka-Public/blob/main/docs/chapters/cg-04/talktorial/CG-04.ipynb">open it in Colab</a> or <a href="CG-04.ipynb" download>download the notebook</a>.</p><div id="b6f0ddbc" class="cell markdown" data-tags="[]">
 <h1 id="cg-04-pairwise-alignment-and-database-search">CG-04: Pairwise alignment and database search</h1>
 <p><strong>Computational Genomics</strong><br />
@@ -177,21 +170,21 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 </div>
 <div id="289f4329" class="cell markdown" data-tags="[]">
 <h2 id="microscope-guided-inquiry-2-implement-needlemanwunsch">🔬 Guided Inquiry 2: Implement Needleman–Wunsch</h2>
-<h3 id="context">Context</h3>
+<h3 id="context-2">Context</h3>
 <p>Needleman–Wunsch is a global dynamic-programming algorithm. Each matrix cell stores the best score for two sequence prefixes. The traceback records which earlier cell produced that score.</p>
-<h3 id="your-task">Your Task</h3>
+<h3 id="your-task-2">Your Task</h3>
 <ol>
 <li>Initialize the first row and column with linear gap costs.</li>
 <li>fill each cell from diagonal, up, or left moves.</li>
 <li>Trace back from the bottom-right cell and print the matrix and alignment.</li>
 <li>Compare the score with Biopython <code>PairwiseAligner</code> under the same rules.</li>
 </ol>
-<h3 id="hints">Hints</h3>
+<h3 id="hints-2">Hints</h3>
 <ul>
 <li>Use match <code>+1</code>, mismatch <code>-1</code>, and gap <code>-2</code>.</li>
 <li>On a tie, a fixed priority such as diagonal, up, left makes output reproducible.</li>
 </ul>
-<h3 id="checkpoint">Checkpoint</h3>
+<h3 id="checkpoint-2">Checkpoint</h3>
 <ul>
 <li>Assert that the hand-coded score equals the Biopython score.</li>
 <li>Confirm that both complete short sequences appear in the traceback.</li>
@@ -203,21 +196,21 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 </div>
 <div id="9c52a158" class="cell markdown" data-tags="[]">
 <h2 id="microscope-guided-inquiry-3-compare-global-and-local-protein-alignment">🔬 Guided Inquiry 3: Compare global and local protein alignment</h2>
-<h3 id="context">Context</h3>
+<h3 id="context-3">Context</h3>
 <p>Human and zebrafish beta-globin proteins have related sequences. We will compare global and local modes with BLOSUM62 and two affine-gap settings. Identity is calculated only where both sequences supply a residue.</p>
-<h3 id="your-task">Your Task</h3>
+<h3 id="your-task-3">Your Task</h3>
 <ol>
 <li>Select the human and zebrafish sequences using manifest organisms.</li>
 <li>Run global and local alignment for two gap settings.</li>
 <li>Tabulate score, identity, and human-sequence coverage.</li>
 <li>Explain why mode and penalties change the result.</li>
 </ol>
-<h3 id="hints">Hints</h3>
+<h3 id="hints-3">Hints</h3>
 <ul>
 <li>Use <code>substitution_matrices.load("BLOSUM62")</code>.</li>
 <li>An affine model has separate open and extension penalties.</li>
 </ul>
-<h3 id="checkpoint">Checkpoint</h3>
+<h3 id="checkpoint-3">Checkpoint</h3>
 <ul>
 <li>Produce four result rows.</li>
 <li>Assert that identity and coverage lie from 0 to 1.</li>
@@ -229,21 +222,21 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 </div>
 <div id="4cf2cbe5" class="cell markdown" data-tags="[]">
 <h2 id="microscope-guided-inquiry-4-modify-the-aligner-for-semi-global-alignment">🔬 Guided Inquiry 4: Modify the aligner for semi-global alignment</h2>
-<h3 id="context">Context</h3>
+<h3 id="context-4">Context</h3>
 <p>Sometimes a short sequence is expected to occur inside a longer sequence. Semi-global alignment can make terminal gaps free while still penalizing internal gaps.</p>
-<h3 id="your-task">Your Task</h3>
+<h3 id="your-task-4">Your Task</h3>
 <ol>
 <li>Change first-row and first-column initialization to zero.</li>
 <li>Start traceback at the best cell on the last row or last column.</li>
 <li>Preserve unmatched terminal letters without charging for them.</li>
 <li>State a biological question for which this end condition is appropriate.</li>
 </ol>
-<h3 id="hints">Hints</h3>
+<h3 id="hints-4">Hints</h3>
 <ul>
 <li>The recurrence inside the matrix is unchanged.</li>
 <li>Keep internal gap penalties at <code>-2</code>.</li>
 </ul>
-<h3 id="checkpoint">Checkpoint</h3>
+<h3 id="checkpoint-4">Checkpoint</h3>
 <ul>
 <li>Align <code>GATTACA</code> and <code>TTAC</code> with match <code>+2</code>, mismatch <code>-1</code>, gap <code>-2</code>.</li>
 <li>Assert that the score is 8 because <code>TTAC</code> occurs as a complete internal match.</li>
@@ -255,10 +248,10 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 </div>
 <div id="66365fc9" class="cell markdown" data-tags="[]">
 <h2 id="microscope-guided-inquiry-5-search-a-protein-database-with-blast">🔬 Guided Inquiry 5: Search a protein database with BLAST+</h2>
-<h3 id="context">Context</h3>
+<h3 id="context-5">Context</h3>
 <p>BLAST finds short high-scoring <strong>seeds</strong>, extends them into alignments, and reports each hit with an E-value. Here you run the real BLAST+ program on your own computer. The database is small: every reviewed globin-family protein in UniProtKB/Swiss-Prot, plus 800 unrelated human proteins as <strong>decoys</strong> (proteins we do not expect to match). Building and searching it takes a few seconds and needs no internet.</p>
 <p>A good scientist also asks what chance alone produces. So you will search twice: once with human beta-globin, and once with a <strong>shuffled</strong> copy of the same sequence. Shuffling keeps the amino-acid composition but destroys the order, so any hit it finds is a chance hit.</p>
-<h3 id="your-task">Your Task</h3>
+<h3 id="your-task-5">Your Task</h3>
 <ol>
 <li>Build the BLAST database from <code>data/cg04_teachdb.fasta</code> with <code>makeblastdb</code>.</li>
 <li>Search it with <code>blastp</code>, using human beta-globin as the query and an E-value cut-off of 10.</li>
@@ -266,13 +259,13 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 <li>Label each hit as globin or decoy, and count both groups below E = 0.001.</li>
 <li>Repeat the search with a shuffled query. Compare the best E-value of the two searches.</li>
 </ol>
-<h3 id="hints">Hints</h3>
+<h3 id="hints-5">Hints</h3>
 <ul>
 <li>Ask <code>blastp</code> for tabular output: <code>-outfmt "6 sacc stitle pident length qstart qend qlen evalue bitscore"</code>.</li>
 <li>Query coverage is <code>(qend - qstart + 1) / qlen</code>.</li>
 <li><code>makeblastdb</code> fails on some systems when the folder path contains spaces, so build the database in a temporary folder (<code>tempfile.mkdtemp()</code>).</li>
 </ul>
-<h3 id="checkpoint">Checkpoint</h3>
+<h3 id="checkpoint-5">Checkpoint</h3>
 <ul>
 <li>A <em>Homo sapiens</em> beta-globin hit has 100% identity over the full query.</li>
 <li>No decoy has an E-value below 0.001.</li>
@@ -285,10 +278,10 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 </div>
 <div id="f32e5984" class="cell markdown" data-tags="[]">
 <h2 id="microscope-guided-inquiry-6-place-public-variants-on-the-sequence">🔬 Guided Inquiry 6: Place public variants on the sequence</h2>
-<h3 id="context">Context</h3>
+<h3 id="context-6">Context</h3>
 <p>The GenBank CDS feature tells us where translation starts in the mature mRNA. HGVS <code>c.79</code> means CDS base 79, counted from 1. The notation <code>c.92+5</code> means five bases into the intron after CDS base 92. That intronic base is absent from mature mRNA.</p>
 <p>Variant descriptions, classifications, and review status below must come from the cached ClinVar JSON. This exercise is about sequence representation, not clinical interpretation.</p>
-<h3 id="your-task">Your Task</h3>
+<h3 id="your-task-6">Your Task</h3>
 <ol>
 <li>Read both ClinVar entries and print their title, classification, and review status.</li>
 <li>Use the GenBank CDS feature to locate c.79 and the end of exon 1.</li>
@@ -296,12 +289,12 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 <li>Verify the protein position and change against the ClinVar title.</li>
 <li>Explain why c.92+5 cannot be displayed in the mature mRNA and align the two proteins.</li>
 </ol>
-<h3 id="hints">Hints</h3>
+<h3 id="hints-6">Hints</h3>
 <ul>
 <li>Convert a 1-based CDS coordinate <code>c</code> to Python index <code>c - 1</code> within the CDS.</li>
 <li>The exon feature end is exclusive in Python coordinates.</li>
 </ul>
-<h3 id="checkpoint">Checkpoint</h3>
+<h3 id="checkpoint-6">Checkpoint</h3>
 <ul>
 <li>Assert the reference base at c.79 is G.</li>
 <li>Assert the protein change is Glu to Lys at position 27, counting initiator Met as 1.</li>
@@ -358,9 +351,6 @@ Licence: <strong>CC BY-NC 4.0</strong></p>
 <hr />
 <p><em>CG-04 complete.</em></p>
 </div>
-
 </main>
-<footer class="site"><div>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0 ·
-<a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a> · <a href="../../../../about.html">About and how to cite</a></div></footer>
-</body>
-</html>
+<footer class="site"><div><span>An AGIL (AI-Guided Inquiry Learning) course · CC BY-NC 4.0</span><span class="footer-links"><a href="../../../about.html">About and how to cite</a><a href="../../../for-educators.html">For educators</a><a href="https://github.com/dayanjan/AGIL-Genomics-SriLanka-Public">Source on GitHub</a></span></div></footer>
+</body></html>
