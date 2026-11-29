@@ -111,6 +111,9 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
+<link rel="stylesheet" href="../../assets/book.css">
+<script>window.MathJax={tex:{inlineMath:[],displayMath:[["$$","$$"]]},options:{processHtmlClass:"math"}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <link rel="stylesheet" href="../../../assets/site.css">
 </head>
 <body>
@@ -119,7 +122,7 @@
 <main id="main">
 <p class="crumbs"><a href="./">Chapter 4</a> ›</p>
 <p class="size">Also as <a href="chapter.pdf">PDF</a> (927 KB).</p><div class="chapter-body">
-<nav id="TOC" role="doc-toc">
+<nav id="TOC" role="doc-toc"><details class="toc"><summary>Contents</summary>
 <ul>
 <li><a href="#chapter-4-pairwise-alignment-and-database-search"
 id="toc-chapter-4-pairwise-alignment-and-database-search">Chapter 4:
@@ -221,7 +224,7 @@ reading</a></li>
 <li><a href="#references" id="toc-references">References</a></li>
 </ul></li>
 </ul>
-</nav>
+</details></nav>
 <!-- CANONICAL-CHAPTER -->
 <!-- TOPIC: Pairwise alignment and database search -->
 <!-- PATHS: A, B -->
@@ -1572,21 +1575,13 @@ can change the best alignment of two sequences, and say how each one
 acts.</li>
 <li>(Learning objective 2) In Smith-Waterman local alignment, where does
 the traceback start and where does it stop?
-<ul>
-<li><ol type="a">
+<ol type="a">
 <li>At the bottom-right cell, and it stops at the top-left cell.</li>
-</ol></li>
-<li><ol start="2" type="a">
 <li>At the highest cell, and it stops at a cell with score 0.</li>
-</ol></li>
-<li><ol start="3" type="a">
 <li>At the top-left cell, and it stops at the highest cell.</li>
-</ol></li>
-<li><ol start="4" type="a">
 <li>At the last cell of the first row, and it stops at the last
 column.</li>
 </ol></li>
-</ul></li>
 <li>(Learning objective 3) You have a 60-base DNA fragment and want to
 find matching database records with BLAST. Describe what you would run
 and which three numbers you would record from each top hit.</li>
@@ -1594,38 +1589,22 @@ and which three numbers you would record from each top hit.</li>
 implementation into a semi-global one that fits a short sequence <span
 class="math inline"><em>x</em></span> (rows) into a long sequence <span
 class="math inline"><em>y</em></span> (columns)?
-<ul>
-<li><ol type="a">
+<ol type="a">
 <li>Set row 0 to zero and take the best cell in the last row.</li>
-</ol></li>
-<li><ol start="2" type="a">
 <li>Add a zero to the maximum in every cell and take the highest cell
 anywhere.</li>
-</ol></li>
-<li><ol start="3" type="a">
 <li>Set column 0 to zero and take the best cell in the last row.</li>
-</ol></li>
-<li><ol start="4" type="a">
 <li>Use affine gap scores and take the corner cell.</li>
 </ol></li>
-</ul></li>
 <li>(Learning objective 5) A protein search gives a hit with E-value
 3e-25, query coverage 90% and identity 35%. Which conclusion does this
 best support?
-<ul>
-<li><ol type="a">
+<ol type="a">
 <li>The two proteins probably share a common ancestor.</li>
-</ol></li>
-<li><ol start="2" type="a">
 <li>The query protein has the same function as the hit.</li>
-</ol></li>
-<li><ol start="3" type="a">
 <li>The query protein has the same role in disease.</li>
-</ol></li>
-<li><ol start="4" type="a">
 <li>The alignment is too weak to say anything.</li>
 </ol></li>
-</ul></li>
 <li>Explain the difference between similarity and homology. Why can a
 low score not prove that two sequences are unrelated?</li>
 <li>A BLAST search returns a significant hit to an <em>HBB</em> RefSeq

@@ -60,14 +60,12 @@ label.check input { width: 1.2rem; height: 1.2rem; }
 /* Chapter reading page: keep the book's boxes readable */
 .chapter-body figure { margin: 1.5rem 0; }
 .chapter-body figcaption { font-size: .92rem; color: var(--muted); }
-.chapter-body div[class] { margin: 1rem 0; }
-.chapter-body .learning-objectives, .chapter-body .key-concept, .chapter-body .clinical-pearl,
-.chapter-body .practice-pearl, .chapter-body .try-it, .chapter-body .case-study {
-  border-left: 4px solid var(--accent); background: var(--soft); padding: .6rem 1rem; border-radius: 4px;
-}
+/* Callout boxes, vignette, headings and tables come from assets/book.css (the book's own stylesheet). */
 nav.pager { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; }
 
 footer.site { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
 footer.site div { max-width: 60rem; margin: 0 auto; padding: 1rem; }
 @media (max-width: 480px) { body { font-size: 16px; } h1 { font-size: 1.6rem; } ol.steps > li { padding-left: 3.2rem; } }
 @media print { header.site, footer.site, label.check, nav.pager { display: none; } }
+
+.chapter-body details.toc summary { cursor: pointer; font-weight: 600; font-family: system-ui, sans-serif; }
